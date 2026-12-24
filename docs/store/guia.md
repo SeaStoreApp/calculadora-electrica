@@ -96,7 +96,7 @@ Abre **Spanish** y copia la ficha. Las capturas están en `docs/store/capturas` 
 ## 6. Probarla en tu PC
 
 1. En **Product identity**, copia la dirección para quien tiene permiso: «if your app is only visible to certain people (requires authentication)». La otra no funciona en privado.
-2. Ábrela, entra con la cuenta del grupo e instálala.
+2. Ábrela y pulsa **Open Microsoft Store app**: en el navegador no se ve. En la Store, entra con la cuenta del grupo e instálala.
 3. Haz una captura si Windows enseña cualquier aviso.
 4. Ábrela desde el menú Inicio, desconecta internet y calcula 230 V entre 46 Ω: tienen que salir 5 A.
 5. Desinstálala desde el menú Inicio, con clic derecho.

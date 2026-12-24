@@ -137,7 +137,7 @@
     "parte": 5,
     "descripcion": "Paquete MSIX con nombre, editor, versión, descripción e icono, que Defender no detecta",
     "comoSeComprueba": "Instalarlo y analizarlo con Defender actualizado",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "skill-comprobar-calculo",
@@ -186,7 +186,7 @@
     "parte": 5,
     "descripcion": "Publicada en privado en la Microsoft Store, se instala, se abre y se desinstala sin avisos",
     "comoSeComprueba": "Hacerlo desde la Store en el PC de quien lleva el proyecto",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "calculadora-protocolo",

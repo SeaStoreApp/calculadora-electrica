@@ -9,12 +9,12 @@ Es la fase 3 de SeaStore. Al acabar cada parte se para hasta que esté probada y
 | Parte | Contenido | Estado |
 |---|---|---|
 | 1 | Proyecto, protecciones y [traslado](traslado.md) | Terminada el 2026-12-24 |
-| — | Cuenta de Microsoft y reserva del nombre | Terminada el 2026-12-24. **La reserva caduca hacia el 2027-03-24** |
+| — | Cuenta de Microsoft y reserva del nombre | Terminada el 2026-12-24. El nombre ya está en uso: la app está en la Store, en privado |
 | 2 | Motor de cálculo y los diez casos a mano | Terminada y aprobada el 2026-12-24 |
 | 3 | Pantallas: primero Ohm (3a) y después las demás (3b) | Terminada y aprobada el 2026-12-24 |
 | 4 | Ejemplos resueltos | Terminada y aprobada el 2026-12-24 |
 | 5a | Paquete de Windows | Hecho, probado en el PC y en GitHub, y unido a `main` el 2026-12-24 |
-| 5b | Microsoft Store en privado | Textos, capturas, privacidad y [guía](store/guia.md) preparados y aprobados el 2026-12-24. Enviada en privado ese mismo día. Falta que Microsoft la apruebe y probarla desde la Store |
+| 5b | Microsoft Store en privado | Textos, capturas, privacidad y [guía](store/guia.md) preparados y aprobados el 2026-12-24. Enviada, aprobada por Microsoft y probada desde la Store ese mismo día. Falta abrirla sin internet |
 
 ## Decisiones y motivos
 
@@ -113,14 +113,17 @@ Para la parte 3:
 - **Los datos de la cuenta** tienen la forma que toca, sin espacios de más. La web de Microsoft aceptó el paquete sin error de identidad: son los de la cuenta.
 - **`npm audit`, el mismo día:** los mismos 8 avisos, solo en las herramientas de empaquetar. Ninguno en lo que lleva la app.
 - **Enviada a Microsoft el 2026-12-24**, con público privado (solo el grupo `Pruebas`), sin fecha para hacerse pública y gratis. Edad: mayores de 3 años. A «¿es principalmente informativa o educativa?» se contestó que no.
-- **Sin comprobar:** si Microsoft la aprueba, y cómo va instalada desde la Store en un Windows normal.
+- **Aprobada por Microsoft el mismo 2026-12-24.** Se comprobó que no es pública: sin cuenta, su dirección responde que el producto no existe.
+- **Probada desde la Store en el PC de quien lleva el proyecto,** con Windows 11, el 2026-12-24: se instala con la firma de la Store, se abre sin ninguna conexión a internet y da 5 A con 230 V y 46 Ω. Desinstalada desde el menú Inicio, no quedan la app, ni su carpeta, ni su protocolo. Ningún aviso de Windows.
+- **Sin comprobar: abrirla con internet cortado.** Se intentó, pero Windows no registró ningún corte y la app seguía abierta desde antes. Hay que volver a instalarla para hacerlo.
+- **En un PC donde se ha desarrollado,** la app de la Store usa la carpeta `Calculadora eléctrica` que `npm run dev` deja en `AppData/Roaming`, y al desinstalarla esa carpeta se queda. A quien solo la instala no le pasa: lo comprueba la tarea `Paquete`.
 
 ## Cuenta de Microsoft
 
 - **Tipo:** individual, porque el proyecto es personal. No se puede pasar a cuenta de empresa: habría que abrir otra.
 - **Nombre reservado:** «Calculadora eléctrica», como app MSIX, el 2026-12-24. Microsoft [quita los nombres que no se usan en tres meses](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/reserve-your-apps-name), sin aclarar el día exacto. Si el 2027-03-10 no se ha enviado la app, hay que mirar cómo conservarlo.
 - **Nombre de editor:** el paquete de la parte 5 tiene que llevar el mismo que la cuenta, letra por letra. No se apunta aquí: se copia de la web de Microsoft.
-- **Todavía no se ha empezado ningún envío.** Va en la parte 5.
+- **Primer envío:** el 2026-12-24, en privado (parte 5b). El nombre ya está en uso.
 
 ## Para otras fases de SeaStore
 
