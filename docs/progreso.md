@@ -11,7 +11,7 @@ Es la fase 3 de SeaStore. Al acabar cada parte se para hasta que esté probada y
 | 1 | Proyecto, protecciones y [traslado](traslado.md) | Terminada el 2026-12-24 |
 | — | Cuenta de Microsoft y reserva del nombre | Terminada el 2026-12-24. **La reserva caduca hacia el 2027-03-24** |
 | 2 | Motor de cálculo y los diez casos a mano | Terminada y aprobada el 2026-12-24 |
-| 3 | Pantallas: primero Ohm (3a) y después las demás (3b) | 3a terminada y aprobada el 2026-12-24 |
+| 3 | Pantallas: primero Ohm (3a) y después las demás (3b) | 3a terminada y aprobada el 2026-12-24. 3b terminada, **pendiente de aprobar** |
 | 4 | Ejemplos resueltos | |
 | 5 | Paquete (5a) y Microsoft Store en privado (5b) | |
 
@@ -65,6 +65,17 @@ Para la parte 3:
 - **Ni la letra pixelada ni Inter traen Ω y ≈.** En el resultado grande son dibujos; en el resto los pone Segoe UI, que está en todos los Windows.
 - **Dibujos:** el mar, el marco y el menú salen del mismo código que en SeaStore, copiado. `npm run dibujos` los crea, y los aprobados no se sobrescriben.
 - **Iconos del menú:** los cuatro, aprobados por quien lleva el proyecto el 2026-12-24.
+
+## Parte 3b: monofásica, trifásica, y consumo y coste
+
+- **Los 12 casos a mano, también desde la pantalla:** se escriben en los campos y se lee el resultado (`tests/e2e/contrastados.e2e.ts`). El 5 y el 9 se comparan ahí con lo que enseña la app, 0,458 A y 0,32 €; con todos sus decimales, en `tests/contrastados/`.
+- **El molde de Ohm está ahora en `componentes/`** y lo usan las cuatro pantallas. Ohm no ha cambiado: 18 capturas de antes y de después, en tres tamaños, son idénticas.
+- **Lo escrito lo guarda `App.tsx`,** y no cada pantalla. Por eso sigue ahí al volver. Monofásica y trifásica no comparten datos.
+- **El aviso de la placa del motor no se quita al escribir:** es justo entonces cuando hace falta.
+- **«menos de 0,01 €»** lo escribe la interfaz a partir del `<` del motor.
+- **La φ de los rótulos es un dibujo,** como la Ω y el ≈, porque la letra pixelada no la trae.
+- **Con tres datos se aprietan un poco los huecos** para que a 1280×720 quepa todo sin desplazarse. Con números de muchísimas cifras, la explicación puede obligar a bajar.
+- **En una ventana de 960×600** el resultado se ve entero, pero hay que bajar para llegar al final del tercer dato y de la explicación.
 
 ## Cuenta de Microsoft
 

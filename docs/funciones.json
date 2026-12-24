@@ -53,21 +53,21 @@
     "parte": 2,
     "descripcion": "Intensidad monofásica",
     "comoSeComprueba": "2.300 W, 230 V y cos φ 1 dan 10 A",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "calculadora-trifasica",
     "parte": 2,
     "descripcion": "Intensidad trifásica",
     "comoSeComprueba": "10 kW, 400 V y cos φ 0,9 dan 16,04 A",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "calculadora-consumo",
     "parte": 2,
     "descripcion": "Consumo y coste, con el precio del kWh puesto por el usuario",
     "comoSeComprueba": "2.000 W, 3 h y 0,15 €/kWh dan 6 kWh y 0,90 €",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "calculadora-casos-a-mano",
@@ -88,35 +88,35 @@
     "parte": 3,
     "descripcion": "Unidades siempre visibles y elegidas por el usuario",
     "comoSeComprueba": "Repetir un cálculo con otras unidades y obtener lo mismo",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "calculadora-imposibles",
     "parte": 3,
     "descripcion": "Los datos imposibles dan un aviso, nunca un resultado",
     "comoSeComprueba": "Probar resistencia, tensión o intensidad cero, valores negativos y cos φ 0 o mayor que 1",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "calculadora-decimales",
     "parte": 3,
     "descripcion": "Coma como separador decimal, y pregunta si un número es ambiguo",
     "comoSeComprueba": "Escribir 1.500 y ver la pregunta",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "calculadora-etiquetas",
     "parte": 3,
     "descripcion": "Etiquetas precisas y aviso de que la placa de un motor indica la potencia en el eje",
     "comoSeComprueba": "Leer las pantallas de monofásica y trifásica",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "calculadora-formula",
     "parte": 3,
     "descripcion": "Muestra la fórmula con los números del usuario y redondea solo al final",
     "comoSeComprueba": "Comparar el desarrollo con un cálculo hecho a mano",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "calculadora-ejemplos",
@@ -151,21 +151,21 @@
     "parte": 2,
     "descripcion": "Redondea según la regla, con = si es exacto y ≈ si no, y un resultado pequeño nunca aparece como 0",
     "comoSeComprueba": "Pasar las pruebas de los saltos: alrededor de 1, de un céntimo y de un euro",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "calculadora-resultado-vigente",
     "parte": 3,
     "descripcion": "El resultado se quita en cuanto un dato deja de valer",
     "comoSeComprueba": "Borrar un dato con un resultado a la vista",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "calculadora-conservar",
     "parte": 3,
     "descripcion": "Lo escrito se conserva al pasar de un cálculo a otro",
     "comoSeComprueba": "Escribir datos, ir a otro cálculo y volver",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "calculadora-aspecto",
@@ -179,7 +179,7 @@
     "parte": 3,
     "descripcion": "Buen contraste y uso completo con teclado",
     "comoSeComprueba": "Medir el contraste y recorrer toda la app sin ratón",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "calculadora-store-privada",
