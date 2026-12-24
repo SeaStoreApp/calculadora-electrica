@@ -10,7 +10,7 @@ Es la fase 3 de SeaStore. Al acabar cada parte se para hasta que esté probada y
 |---|---|---|
 | 1 | Proyecto, protecciones y [traslado](traslado.md) | Terminada el 2026-12-24 |
 | — | Cuenta de Microsoft y reserva del nombre | Terminada el 2026-12-24. **La reserva caduca hacia el 2027-03-24** |
-| 2 | Motor de cálculo y los diez casos a mano | Motor terminado el 2026-12-24. Casos a mano recibidos, pendientes de cerrar |
+| 2 | Motor de cálculo y los diez casos a mano | Terminada el 2026-12-24, pendiente del visto bueno de quien lleva el proyecto |
 | 3 | Pantallas: primero Ohm (3a) y después las demás (3b) | |
 | 4 | Ejemplos resueltos | |
 | 5 | Paquete (5a) y Microsoft Store en privado (5b) | |
@@ -46,6 +46,7 @@ Es la fase 3 de SeaStore. Al acabar cada parte se para hasta que esté probada y
 - **Los números se escriben sin separar los miles** (`10000 W`): con punto, `1.500` sería ambiguo también al leerlo.
 - **Los minutos se escriben como fracción** (`20/60 h`), porque 0,333 h ya estaría redondeado.
 - **Casos a mano:** llegaron 12, el 2026-12-24, con el motor ya guardado. En la primera comparación diferían tres: el 2 (230 A), el 5 (0,46 A) y el coste del 9 (0,324 €). Quien lleva el proyecto los repasó: el 2 pasó a 0,23 A, el 5 a 0,4577 A y el 9 se quedó igual. El motor no se ha tocado.
+- **Los casos 5 y 9 se comparan con los decimales que llevan a mano,** más de los que enseña la app. Lo eligió quien lleva el proyecto: no cambia ni el caso ni el motor, y es más exigente. En los demás se exige lo mismo que en pantalla.
 
 Para la parte 3:
 

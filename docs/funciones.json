@@ -74,7 +74,7 @@
     "parte": 2,
     "descripcion": "La Calculadora acierta otros casos resueltos a mano",
     "comoSeComprueba": "10 casos de quien lleva el proyecto en tests/contrastados/",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "calculadora-motor",
