@@ -11,6 +11,8 @@ import tseslint from 'typescript-eslint'
 const modulos = [
   { type: 'principal', pattern: 'src/main' },
   { type: 'motor', pattern: 'src/motor' },
+  { type: 'calculo', pattern: 'src/renderer/calculos/*' },
+  { type: 'componentes', pattern: 'src/renderer/componentes' },
   { type: 'tema', pattern: 'src/renderer/tema' },
   { type: 'textos', pattern: 'src/renderer/textos' },
   { type: 'interfaz', pattern: 'src/renderer' }
@@ -18,12 +20,14 @@ const modulos = [
 
 // Qué módulos puede usar cada uno. Lo que no aparece aquí está prohibido.
 const permitido = {
-  interfaz: ['motor', 'tema', 'textos']
+  interfaz: ['calculo', 'componentes', 'motor', 'tema', 'textos'],
+  calculo: ['componentes', 'motor', 'tema', 'textos'],
+  componentes: ['motor', 'tema', 'textos']
 }
 
 // Al final, las propiedades de los componentes propios que se leen en pantalla.
 const ATRIBUTOS_VISIBLES =
-  '/^(alt|title|placeholder|label|aria-label|aria-description|aria-roledescription|aria-valuetext|titulo|texto|etiqueta|aviso)$/'
+  '/^(alt|title|placeholder|label|aria-label|aria-description|aria-roledescription|aria-valuetext|titulo|texto|etiqueta|aviso|ayuda|conArticulo|enPalabras|espera)$/'
 const DENTRO = ':matches(JSXElement, JSXFragment) > JSXExpressionContainer'
 const sinTextosSueltos = [
   'JSXText[value=/\\p{L}/u]',

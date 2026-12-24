@@ -11,7 +11,7 @@ Es la fase 3 de SeaStore. Al acabar cada parte se para hasta que esté probada y
 | 1 | Proyecto, protecciones y [traslado](traslado.md) | Terminada el 2026-12-24 |
 | — | Cuenta de Microsoft y reserva del nombre | Terminada el 2026-12-24. **La reserva caduca hacia el 2027-03-24** |
 | 2 | Motor de cálculo y los diez casos a mano | Terminada y aprobada el 2026-12-24 |
-| 3 | Pantallas: primero Ohm (3a) y después las demás (3b) | |
+| 3 | Pantallas: primero Ohm (3a) y después las demás (3b) | 3a terminada y aprobada el 2026-12-24 |
 | 4 | Ejemplos resueltos | |
 | 5 | Paquete (5a) y Microsoft Store en privado (5b) | |
 
@@ -52,6 +52,19 @@ Para la parte 3:
 
 - El motor no devuelve frases: `<` es «menos de», y cada dato imposible lleva un código. Los textos van en la interfaz.
 - Hay que limitar cuántas cifras admite un campo. Con 100, el motor tarda 19 ms; con 1.000, más de un segundo.
+
+## Parte 3a: pantalla de Ley de Ohm
+
+- **Comprobado en la app compilada:** las tres formas con 230 V, 46 Ω y 5 A, los datos imposibles, la pregunta de 1.500, las unidades y el uso sin ratón. A 1280×720 y 1920×1080 cabe sin desplazarse y nada cambia de sitio.
+- **En una ventana de 960×600** el resultado se ve entero, pero a veces hay que bajar para leer el final del desarrollo.
+- **Los avisos esperan** a que se salga del campo, se pulse Intro o pasen 1,2 segundos sin teclear. Mientras tanto tampoco hay resultado.
+- **Un campo admite 12 cifras.** Si hay más, avisa: recortarlas daría el resultado de otro número.
+- **La respuesta a «1.500» se escribe en el campo,** como `1500` o `1,5`, y así ya no quedan dos formas de leerla.
+- **La unidad del resultado se guarda aparte de la de los datos.** Si fuera la misma, ver un resultado en mA convertiría en mA unos amperios ya escritos.
+- **Los otros tres cálculos** salen en el menú como «Próximamente» y no se pueden elegir. Se quita en la parte 3b.
+- **Ni la letra pixelada ni Inter traen Ω y ≈.** En el resultado grande son dibujos; en el resto los pone Segoe UI, que está en todos los Windows.
+- **Dibujos:** el mar, el marco y el menú salen del mismo código que en SeaStore, copiado. `npm run dibujos` los crea, y los aprobados no se sobrescriben.
+- **Iconos del menú:** los cuatro, aprobados por quien lleva el proyecto el 2026-12-24.
 
 ## Cuenta de Microsoft
 

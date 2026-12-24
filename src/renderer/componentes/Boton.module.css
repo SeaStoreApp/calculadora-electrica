@@ -1,0 +1,51 @@
+/* Las sombras interiores son el canto de la tecla, que se hunde al pulsar. */
+.boton {
+  composes: borde from './Borde.module.css';
+  padding: calc(var(--pixel) * 4) calc(var(--pixel) * 10) calc(var(--pixel) * 6);
+  background: var(--cara);
+  color: var(--letra);
+  font: var(--letra-boton);
+  box-shadow:
+    var(--marco),
+    inset 0 var(--pixel) var(--luz),
+    inset 0 calc(var(--dos) * -1) var(--sombra);
+}
+
+.principal {
+  --cara: var(--acento);
+  --letra: var(--fondo);
+  --luz: var(--acento-luz);
+  --sombra: var(--acento-sombra);
+  --borde: var(--acento-sombra);
+}
+
+.secundario {
+  --cara: var(--agua-3);
+  --letra: var(--texto);
+  --luz: var(--agua-5);
+  --sombra: var(--panel);
+  --borde: var(--agua-5);
+}
+
+.principal:hover {
+  --cara: var(--acento-luz);
+  --luz: var(--texto);
+  --sombra: var(--acento);
+}
+
+.secundario:hover {
+  --cara: var(--agua-4);
+  --sombra: var(--agua-3);
+  --borde: var(--acento);
+}
+
+.boton:active {
+  padding-block: calc(var(--pixel) * 6) calc(var(--pixel) * 4);
+  box-shadow:
+    var(--marco),
+    inset 0 var(--dos) var(--sombra);
+}
+
+.boton:focus-visible {
+  outline-offset: calc(var(--pixel) * 4);
+}

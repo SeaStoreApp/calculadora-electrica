@@ -1,4 +1,64 @@
 {
   "nombre": "Calculadora eléctrica",
-  "enObras": "Todavía no calcula nada. Esta ventana sirve para probar que la app se abre bien y con sus protecciones."
+  "menu": {
+    "nombre": "Cálculos",
+    "ohm": "Ley de Ohm",
+    "monofasica": "Monofásica",
+    "trifasica": "Trifásica",
+    "consumo": "Consumo y coste",
+    "pendientes": "Próximamente"
+  },
+  "campo": {
+    "unidad": "Unidad de {dato}",
+    "entendido": "Se lee {numero} {unidad}",
+    "pregunta": "«{texto}» se puede leer de dos formas. ¿Cuál es?"
+  },
+  "avisos": {
+    "invalido": "Esto no se entiende como número. Escribe solo cifras, con coma para los decimales: 2,5",
+    "largo": "Es demasiado largo: caben {cifras} cifras. Quita alguna o elige otra unidad.",
+    "negativo": "No puede ser un número negativo. Quita el signo menos.",
+    "cero": "Con un 0 no se puede calcular. Escribe un número mayor que 0.",
+    "mayorQueUno": "No puede pasar de 1. Escribe un número mayor que 0 y hasta 1."
+  },
+  "resultado": {
+    "unidad": "Ver el resultado en",
+    "formula": "Fórmula",
+    "conversiones": "En la misma unidad",
+    "sustituida": "Con tus números",
+    "finales": "Resultado",
+    "redondeado": "≈ quiere decir que está redondeado."
+  },
+  "ohm": {
+    "titulo": "Ley de Ohm",
+    "queCalcular": "¿Qué quieres calcular?",
+    "datos": "Escribe estos dos datos",
+    "y": "{uno} y {otro}",
+    "espera": {
+      "escribe": "Escribe {datos} y aquí verás {buscada}.",
+      "termina": "Termina de escribir {datos} y aquí verás {buscada}.",
+      "revisa": "Revisa {datos} para ver {buscada}.",
+      "responde": "Responde a la pregunta sobre {datos} para ver {buscada}."
+    },
+    "intensidad": {
+      "nombre": "Intensidad",
+      "conArticulo": "la intensidad",
+      "que": "Cuánta corriente pasa",
+      "ayuda": "En amperios (A). 1 A son 1000 mA.",
+      "enPalabras": "intensidad = tensión ÷ resistencia"
+    },
+    "tension": {
+      "nombre": "Tensión",
+      "conArticulo": "la tensión",
+      "que": "El voltaje que empuja la corriente",
+      "ayuda": "En voltios (V). Un enchufe de casa da 230 V.",
+      "enPalabras": "tensión = intensidad × resistencia"
+    },
+    "resistencia": {
+      "nombre": "Resistencia",
+      "conArticulo": "la resistencia",
+      "que": "Cuánto se frena la corriente",
+      "ayuda": "En ohmios (Ω). 1 kΩ son 1000 Ω.",
+      "enPalabras": "resistencia = tensión ÷ intensidad"
+    }
+  }
 }

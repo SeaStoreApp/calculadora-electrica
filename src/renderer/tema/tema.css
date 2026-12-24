@@ -33,6 +33,7 @@
   --agua-3: #1b3650;
   --agua-4: #274b69;
   --agua-5: #3d6c8c;
+  --agua-6: #7ba6bf;
   --acento-sombra: #b3900f;
   --acento-luz: #fdeb9a;
 
@@ -46,8 +47,18 @@
   --letra-pagina: calc(var(--pixel) * 27) / 1.1 'Jersey 15', sans-serif;
   --letra-titulo: calc(var(--pixel) * 18.6667) / 0.95 'Jersey 10', sans-serif;
   --letra-boton: calc(var(--pixel) * 13.5) / 1.1 'Jersey 15', sans-serif;
-  --letra-texto: 400 17px / 1.6 'Inter', sans-serif;
-  --letra-dato: 500 15px / 1.3 'Inter', sans-serif;
+  /* Lado de un píxel de Jersey 15, para dibujar a su lado los signos que no trae. */
+  --pixel-letra: calc(1em / 27);
+  --letra-cifra-1: calc(var(--pixel-escena) * 54) / 1 'Jersey 15', sans-serif;
+  --letra-cifra-2: calc(var(--pixel-escena) * 40.5) / 1 'Jersey 15', sans-serif;
+  --letra-cifra-3: calc(var(--pixel-escena) * 27) / 1 'Jersey 15', sans-serif;
+  --letra-cifra-4: calc(var(--pixel-escena) * 13.5) / 1.1 'Jersey 15', sans-serif;
+
+  /* Inter no trae ni Ω ni ≈. Segoe UI, que está en todos los Windows, es la que menos se nota a su lado. */
+  --letra-texto: 400 17px / 1.6 'Inter', 'Segoe UI', sans-serif;
+  --letra-dato: 500 15px / 1.3 'Inter', 'Segoe UI', sans-serif;
+  --letra-formula: 500 19px / 1.35 'Inter', 'Segoe UI', sans-serif;
+  --letra-numero: 600 24px / 1.25 'Inter', 'Segoe UI', sans-serif;
 
   --espacio-1: 8px;
   --espacio-2: 16px;

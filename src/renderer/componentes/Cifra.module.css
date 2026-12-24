@@ -1,0 +1,76 @@
+.cifra {
+  position: relative;
+  max-width: 100%;
+  color: var(--acento);
+  white-space: nowrap;
+}
+
+.enorme {
+  font: var(--letra-cifra-1);
+}
+
+.grande {
+  font: var(--letra-cifra-2);
+}
+
+.mediana {
+  font: var(--letra-cifra-3);
+}
+
+.pequena {
+  font: var(--letra-cifra-4);
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+/* En la ventana más pequeña no caben tan grandes. */
+@container (width < 26rem) {
+  .enorme {
+    font: var(--letra-cifra-3);
+  }
+
+  .grande,
+  .mediana {
+    font: var(--letra-cifra-4);
+  }
+}
+
+.signo {
+  margin-right: 0.5ch;
+  color: var(--texto-suave);
+}
+
+.unidad {
+  margin-left: 0.5ch;
+  white-space: nowrap;
+}
+
+.ohmio,
+.aproximado {
+  display: inline-block;
+  background: currentColor;
+  image-rendering: pixelated;
+  mask: var(--dibujo) 0 0 / 100%;
+}
+
+.ohmio {
+  --dibujo: url('./imagenes/ohmio.png');
+  width: calc(var(--pixel-letra) * 13);
+  height: calc(var(--pixel-letra) * 15);
+}
+
+/* A la altura del «=» de la letra. */
+.aproximado {
+  --dibujo: url('./imagenes/aproximado.png');
+  width: calc(var(--pixel-letra) * 11);
+  height: calc(var(--pixel-letra) * 8);
+  margin-bottom: calc(var(--pixel-letra) * 3);
+}
+
+/* Para lectores de pantalla y para las pruebas: el resultado, en una sola frase. */
+.leido {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

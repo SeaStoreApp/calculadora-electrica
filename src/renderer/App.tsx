@@ -1,14 +1,16 @@
 import estilos from './App.module.css'
-import { textos } from './textos'
+import { Ohm } from './calculos/ohm'
+import { FondoMar, MenuLateral } from './componentes'
 
 export function App() {
   return (
-    <>
-      <div className={estilos.barra} />
+    <div className={estilos.app}>
+      <MenuLateral activo="ohm" />
       <main className={estilos.contenido}>
-        <h1 className={estilos.nombre}>{textos.nombre}</h1>
-        <p>{textos.enObras}</p>
+        <FondoMar />
+        <div className={estilos.barra} />
+        <Ohm />
       </main>
-    </>
+    </div>
   )
 }

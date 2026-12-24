@@ -1,0 +1,11 @@
+/* Borde de dos píxeles con las esquinas en escalera, hecho con sombras sin difuminar. Quien lo usa pone
+   el color en `--borde` y dibuja `var(--marco)` con `box-shadow`. */
+.borde {
+  --dos: calc(var(--pixel) * 2);
+  --menos: calc(var(--pixel) * -1);
+  --marco:
+    0 calc(var(--dos) * -1) var(--borde), 0 var(--dos) var(--borde), calc(var(--dos) * -1) 0 var(--borde),
+    var(--dos) 0 var(--borde), var(--menos) var(--menos) var(--borde), var(--pixel) var(--menos) var(--borde),
+    var(--menos) var(--pixel) var(--borde), var(--pixel) var(--pixel) var(--borde);
+  margin: var(--dos);
+}

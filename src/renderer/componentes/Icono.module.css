@@ -1,0 +1,25 @@
+/* El dibujo hace de plantilla y el color lo pone el texto. */
+.icono {
+  flex: none;
+  width: calc(var(--pixel) * 16);
+  aspect-ratio: 1;
+  background: currentColor;
+  image-rendering: pixelated;
+  mask: var(--dibujo) 0 0 / 100%;
+}
+
+.ohm {
+  --dibujo: url('./imagenes/menu-ohm.png');
+}
+
+.monofasica {
+  --dibujo: url('./imagenes/menu-monofasica.png');
+}
+
+.trifasica {
+  --dibujo: url('./imagenes/menu-trifasica.png');
+}
+
+.consumo {
+  --dibujo: url('./imagenes/menu-consumo.png');
+}
