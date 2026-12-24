@@ -18,7 +18,7 @@
     "parte": 1,
     "descripcion": "Claude no puede dar un turno por terminado si falla npm run comprobar",
     "comoSeComprueba": "Intentar terminar un turno con un fallo provocado, en una sesión abierta en esta carpeta",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "base-permisos",
@@ -81,7 +81,7 @@
     "parte": 2,
     "descripcion": "El motor de cálculo está separado de la interfaz, con funciones puras y pruebas propias",
     "comoSeComprueba": "Pasar las pruebas del motor sin abrir ninguna pantalla",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "calculadora-unidades",
