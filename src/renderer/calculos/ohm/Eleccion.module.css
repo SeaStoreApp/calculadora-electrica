@@ -1,0 +1,85 @@
+.eleccion {
+  grid-column: 1 / -1;
+  min-width: 0;
+  border: 0;
+}
+
+.pregunta {
+  padding-bottom: calc(var(--pixel) * 4);
+  font: var(--letra-titulo);
+}
+
+.formas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--espacio-2);
+}
+
+.forma {
+  --borde: var(--agua-4);
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: calc(var(--pixel) * 1) calc(var(--pixel) * 6);
+  padding: calc(var(--pixel) * 4) calc(var(--pixel) * 8);
+  border: calc(var(--pixel) * 2) solid var(--borde);
+  background: var(--panel);
+}
+
+.forma:hover {
+  --borde: var(--agua-5);
+}
+
+.forma:has(:checked) {
+  --borde: var(--acento);
+  background: var(--agua-3);
+}
+
+.forma:has(:focus-visible) {
+  outline: var(--pixel) solid var(--texto);
+  outline-offset: var(--pixel);
+}
+
+.boton {
+  position: absolute;
+  inset: 0;
+  appearance: none;
+  outline: none;
+}
+
+.luz {
+  width: calc(var(--pixel) * 6);
+  aspect-ratio: 1;
+  background: var(--fondo);
+  box-shadow: 0 0 0 var(--pixel) var(--agua-5);
+}
+
+.forma:has(:checked) .luz {
+  background: var(--acento);
+  box-shadow: 0 0 0 var(--pixel) var(--acento-sombra);
+}
+
+.nombre {
+  font: var(--letra-boton);
+}
+
+.que {
+  grid-column: 2;
+  color: var(--texto-suave);
+  font: var(--letra-dato);
+}
+
+@container (width < 46rem) {
+  .pregunta {
+    font: var(--letra-boton);
+  }
+
+  .formas {
+    gap: var(--espacio-1);
+  }
+
+  .que {
+    display: none;
+  }
+}

@@ -1,0 +1,38 @@
+.selector {
+  display: flex;
+  flex: none;
+}
+
+.unidad {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: calc(var(--pixel) * 21);
+  padding: calc(var(--pixel) * 4) calc(var(--pixel) * 4);
+  color: var(--texto-suave);
+  font: var(--letra-formula);
+}
+
+.unidad:hover {
+  color: var(--texto);
+}
+
+/* La elegida se distingue por el fondo y la raya, no solo por el color. */
+.unidad:has(:checked) {
+  background: var(--agua-4);
+  box-shadow: inset 0 calc(var(--pixel) * -1) var(--texto);
+  color: var(--texto);
+}
+
+.unidad:has(:focus-visible) {
+  z-index: 1;
+  outline: var(--pixel) solid var(--texto);
+}
+
+/* El botón de verdad ocupa todo el hueco, invisible. */
+.boton {
+  position: absolute;
+  inset: 0;
+  appearance: none;
+  outline: none;
+}

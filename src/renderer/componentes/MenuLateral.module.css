@@ -1,0 +1,118 @@
+/* Las medidas son píxeles del dibujo, como en SeaStore, para que los adornos y los botones encajen. */
+.columna {
+  display: grid;
+  grid-template-rows: calc(var(--pixel) * 46) minmax(0, 1fr);
+  width: calc(var(--pixel) * 120);
+  image-rendering: pixelated;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--pixel) * 4);
+  padding: calc(var(--pixel) * 4) 0 0 calc(var(--pixel) * 7);
+  app-region: drag;
+}
+
+/* El icono aprobado, a la mitad del dibujo. La mitad va hacia abajo, y `--pixel-fino` es la de arriba. */
+.logo {
+  flex: none;
+  width: calc((var(--pixel) - var(--pixel-fino)) * 64);
+  aspect-ratio: 1;
+  background: url('./imagenes/icono.png') 0 0 / 100%;
+}
+
+.nombre {
+  font: var(--letra-boton);
+}
+
+/* La superficie asoma diez píxeles por encima, para la boya. */
+.mar {
+  position: relative;
+  padding-top: calc(var(--pixel) * 34);
+  background:
+    url('./imagenes/menu-fondo.png') 0 100% / 100% no-repeat,
+    linear-gradient(var(--panel), var(--panel)) 0 calc(var(--pixel) * 20) no-repeat;
+}
+
+.mar::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--pixel) * -10);
+  left: 0;
+  width: 100%;
+  aspect-ratio: 120 / 36;
+  background: url('./imagenes/menu-superficie.png') 0 0 / 100%;
+}
+
+/* El cable cuelga de la boya y acaba en la última parada. */
+.cable {
+  position: relative;
+}
+
+.cable::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--pixel) * -21);
+  bottom: calc(var(--pixel) * 18);
+  left: calc(var(--pixel) * 22);
+  width: calc(var(--pixel) * 2);
+  background: linear-gradient(90deg, var(--texto-suave) 50%, var(--agua-5) 50%);
+}
+
+.lista {
+  list-style: none;
+}
+
+.opcion {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--pixel) * 9);
+  width: 100%;
+  height: calc(var(--pixel) * 36);
+  padding: 0 calc(var(--pixel) * 6) 0 calc(var(--pixel) * 11);
+  color: var(--texto);
+  font: var(--letra-boton);
+  text-align: left;
+}
+
+.opcion:disabled {
+  color: var(--texto-suave);
+}
+
+.opcion:focus-visible {
+  outline-offset: calc(var(--pixel) * -2);
+}
+
+.parada {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(var(--pixel) * 24);
+  aspect-ratio: 1;
+  background: url('./imagenes/parada.png') 0 0 / 100%;
+}
+
+.opcion[aria-current] .parada {
+  background-image: url('./imagenes/parada-encendida.png');
+}
+
+/* El haz de luz de la parada encendida, por detrás del nombre. */
+.opcion[aria-current]::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--pixel) * 34);
+  z-index: -1;
+  width: calc(var(--pixel) * 78);
+  aspect-ratio: 78 / 28;
+  background: url('./imagenes/parada-luz.png') 0 0 / 100%;
+}
+
+.pendientes {
+  padding: calc(var(--pixel) * 6) 0 calc(var(--pixel) * 2) calc(var(--pixel) * 44);
+  color: var(--texto-suave);
+  font: var(--letra-dato);
+}

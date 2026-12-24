@@ -1,0 +1,8 @@
+.mar {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url('./imagenes/mar.png') 0 100% / calc(var(--pixel-escena) * 480) repeat-x;
+  image-rendering: pixelated;
+  opacity: 0.55;
+}

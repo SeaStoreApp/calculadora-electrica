@@ -1,0 +1,9 @@
+/* Marco remachado. Lo que vaya detrás del contenido se queda dentro gracias a `isolation`. */
+.marco {
+  --lado: calc(var(--pixel) * 6);
+  position: relative;
+  isolation: isolate;
+  border: var(--lado) solid var(--agua-4);
+  border-image: url('./imagenes/marco.png') 6 / var(--lado) stretch;
+  image-rendering: pixelated;
+}

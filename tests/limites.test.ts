@@ -11,6 +11,8 @@ beforeAll(() => saltan('', PANTALLA), 30_000)
 
 const PANTALLA = 'src/renderer/App.tsx'
 const MOTOR = 'src/motor/index.ts'
+const CALCULO = 'src/renderer/calculos/ohm/Ohm.tsx'
+const COMPONENTE = 'src/renderer/componentes/Cifra.tsx'
 
 /** Las reglas de los límites que salta `codigo` si estuviera en `archivo`, que tiene que existir. */
 async function saltan(codigo: string, archivo: string): Promise<string[]> {
@@ -24,13 +26,18 @@ it.each([
   ['se entra en un archivo interno', PANTALLA, "import './tema/pixel'"],
   ['los textos usan el tema', 'src/renderer/textos/index.ts', "import '../tema'"],
   ['el proceso principal usa el motor', 'src/main/index.ts', "import '../motor'"],
-  ['los textos usan el motor', 'src/renderer/textos/index.ts', "import '../../motor'"]
+  ['los textos usan el motor', 'src/renderer/textos/index.ts', "import '../../motor'"],
+  ['un componente usa un cálculo', COMPONENTE, "import '../calculos/ohm'"],
+  ['un cálculo usa la pantalla que lo contiene', CALCULO, "import '../../App'"],
+  ['un cálculo entra en un archivo interno de los componentes', CALCULO, "import '../../componentes/Cifra'"],
+  ['un cálculo entra en un archivo interno del motor', CALCULO, "import '../../../motor/numeros'"]
 ])('no se admite que %s', async (_caso, archivo, codigo) => {
   expect(await saltan(codigo, archivo)).toEqual(['boundaries/dependencies'])
 })
 
 it('un módulo se usa por su index.ts', async () => {
   expect(await saltan("import './tema'; import '../motor'", PANTALLA)).toEqual([])
+  expect(await saltan("import '../../componentes'; import '../../../motor'", CALCULO)).toEqual([])
 })
 
 it.each([
@@ -73,6 +80,8 @@ it.each([
   '<EscenaVacia texto="Hola" />',
   '<Buscador etiqueta="Hola" />',
   '<BotonConAviso aviso="Hola" />',
+  '<CampoNumero ayuda="Hola" />',
+  '<PantallaResultado espera="Hola" />',
   "<p style={{ color: 'red' }} />",
   "<p style={{ '--color-app': '#ff0000' }} />"
 ])('no se admite «%s»: los textos, los colores y las medidas tienen su sitio', async (jsx) => {

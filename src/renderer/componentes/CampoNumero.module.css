@@ -1,0 +1,74 @@
+.dato {
+  --borde: var(--agua-5);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--pixel) * 2);
+}
+
+.nombre {
+  justify-self: start;
+  font: var(--letra-boton);
+}
+
+.caja {
+  composes: borde from './Borde.module.css';
+  display: flex;
+  background: var(--fondo);
+  box-shadow: var(--marco);
+}
+
+.caja:hover {
+  --borde: var(--agua-6);
+}
+
+.caja:has(.campo:focus) {
+  --borde: var(--acento);
+}
+
+/* Con un aviso manda su color, y el foco pasa a una raya por fuera. */
+.aviso .caja,
+.aviso .caja:has(.campo:focus) {
+  --borde: var(--aviso);
+}
+
+.aviso .caja:has(.campo:focus) {
+  outline: var(--pixel) solid var(--texto);
+  outline-offset: calc(var(--pixel) * 3);
+}
+
+.campo {
+  flex: 1;
+  min-width: 0;
+  padding: calc(var(--pixel) * 4) calc(var(--pixel) * 6);
+  border: 0;
+  background: none;
+  color: var(--texto);
+  font: var(--letra-numero);
+  user-select: text;
+}
+
+/* El foco se ve en la caja entera. */
+.campo:focus-visible {
+  outline: none;
+}
+
+/* Alto para dos líneas o para la pregunta con sus botones: al salir un aviso, nada se mueve de sitio. */
+.debajo {
+  min-height: calc(var(--pixel) * 40);
+  color: var(--texto-suave);
+  font: var(--letra-dato);
+}
+
+.mensaje {
+  color: var(--texto);
+}
+
+.aviso .mensaje {
+  color: var(--aviso);
+}
+
+.respuestas {
+  display: flex;
+  gap: var(--espacio-1);
+  margin-top: var(--pixel);
+}

@@ -1,0 +1,56 @@
+.pagina {
+  container-type: inline-size;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100%;
+  padding-top: var(--alto-barra);
+}
+
+.titulo {
+  padding: 0 var(--espacio-4);
+  font: var(--letra-pagina);
+}
+
+/* Se desplaza solo si no cabe. A la derecha se descuenta la barra, para que todo acabe a la misma altura. */
+.contenido {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-content: start;
+  gap: var(--espacio-2);
+  padding: var(--espacio-1) calc(var(--espacio-4) - var(--ancho-desplazar)) var(--espacio-2) var(--espacio-4);
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: calc(var(--pixel) * 3);
+  padding: calc(var(--pixel) * 7) calc(var(--pixel) * 10);
+  border: calc(var(--pixel) * 2) solid var(--agua-4);
+  background: var(--panel);
+}
+
+.subtitulo {
+  font: var(--letra-titulo);
+}
+
+/* En la ventana más pequeña se aprieta todo un poco para que los dos datos y el resultado se vean a la vez. */
+@container (width < 46rem) {
+  .titulo {
+    font: var(--letra-titulo);
+  }
+
+  .subtitulo {
+    display: none;
+  }
+
+  .contenido {
+    gap: var(--espacio-1);
+  }
+
+  .panel {
+    padding: calc(var(--pixel) * 5) calc(var(--pixel) * 7);
+  }
+}
