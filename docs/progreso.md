@@ -13,7 +13,7 @@ Es la fase 3 de SeaStore. Al acabar cada parte se para hasta que esté probada y
 | 2 | Motor de cálculo y los diez casos a mano | Terminada y aprobada el 2026-12-24 |
 | 3 | Pantallas: primero Ohm (3a) y después las demás (3b) | Terminada y aprobada el 2026-12-24 |
 | 4 | Ejemplos resueltos | Terminada y aprobada el 2026-12-24 |
-| 5a | Paquete de Windows | Hecho en el PC el 2026-12-24. Iconos aprobados. Falta probar la instalación en GitHub |
+| 5a | Paquete de Windows | Hecho y probado en el PC y en GitHub el 2026-12-24. Falta aprobarla y unirla |
 | 5b | Microsoft Store en privado | |
 
 ## Decisiones y motivos
@@ -99,7 +99,7 @@ Para la parte 3:
 - **Defender** (firmas 1.467.151.0, sin exclusiones nuestras): nada en el paquete ni en la app descomprimida, el 2026-12-24. Hay que repetirlo con el paquete definitivo.
 - **Iconos, aprobados por quien lleva el proyecto el 2026-12-24:** 16, 24, 32 y 48 dibujados aparte en `herramientas/dibujos/icono.mjs`; el de 64 es el aprobado. Los demás tamaños salen de ellos, ampliados por números enteros o centrados. Están en `aprobadas.json`, y `npm run dibujos` no los sobrescribe. Comprobado que Windows usa el de 16 y el de 32 en la ventana, y el de 32 en el programa.
 - **Los datos de la cuenta no están en el repositorio.** Van en tres secretos de GitHub: `TIENDA_IDENTIDAD` (Package/Identity/Name), `TIENDA_FIRMA` (Package/Identity/Publisher) y `TIENDA_EDITOR` (Package/Properties/PublisherDisplayName). Sin ellos sale un paquete de prueba, y si se pide el de la Store, para y avisa.
-- **Sin probar:** la tarea `Paquete` de GitHub, que instala, abre por el protocolo y desinstala. No se puede hasta subir la rama. En el PC no se instala, porque habría que rebajar su seguridad.
+- **Instalación, probada en GitHub el 2026-12-24:** la tarea `Paquete` instala una copia firmada con un certificado inventado, la abre desde `seastore-calculadora://` con texto añadido y la desinstala sin que quede su carpeta de datos. Pasó a la primera. Usa Windows Server y la identidad de prueba: falta verlo en un Windows normal, instalada desde la Store (5b). En el PC no se instala, porque habría que rebajar su seguridad.
 - **Sin comprobar:** si Windows 10 con la pantalla ampliada usa las imágenes grandes del menú Inicio o amplía la pequeña.
 - **Avisos de `npm audit`:** 8, uno alto. Están todos en electron-builder y lo que usa para empaquetar; en lo que lleva la app, ninguno. El arreglo pide una versión anterior o la 27, en pruebas. Hay que volver a mirarlo antes de publicar.
 

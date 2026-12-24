@@ -193,6 +193,6 @@
     "parte": 5,
     "descripcion": "Se abre con su protocolo propio y no lee nada de lo que le llegue por él",
     "comoSeComprueba": "Abrir el protocolo con texto añadido y ver que la app se abre igual",
-    "verificada": false
+    "verificada": true
   }
 ]
