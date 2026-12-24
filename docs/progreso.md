@@ -14,7 +14,7 @@ Es la fase 3 de SeaStore. Al acabar cada parte se para hasta que esté probada y
 | 3 | Pantallas: primero Ohm (3a) y después las demás (3b) | Terminada y aprobada el 2026-12-24 |
 | 4 | Ejemplos resueltos | Terminada y aprobada el 2026-12-24 |
 | 5a | Paquete de Windows | Hecho, probado en el PC y en GitHub, y unido a `main` el 2026-12-24 |
-| 5b | Microsoft Store en privado | Textos, capturas, privacidad y [guía](store/guia.md) preparados y aprobados el 2026-12-24. Enviada, aprobada por Microsoft y probada desde la Store ese mismo día. Falta abrirla sin internet |
+| 5b | Microsoft Store en privado | Textos, capturas, privacidad y [guía](store/guia.md) preparados y aprobados el 2026-12-24. Terminada el 2026-12-24: enviada, aprobada por Microsoft y probada desde la Store, también sin internet |
 
 ## Decisiones y motivos
 
@@ -114,8 +114,8 @@ Para la parte 3:
 - **`npm audit`, el mismo día:** los mismos 8 avisos, solo en las herramientas de empaquetar. Ninguno en lo que lleva la app.
 - **Enviada a Microsoft el 2026-12-24**, con público privado (solo el grupo `Pruebas`), sin fecha para hacerse pública y gratis. Edad: mayores de 3 años. A «¿es principalmente informativa o educativa?» se contestó que no.
 - **Aprobada por Microsoft el mismo 2026-12-24.** Se comprobó que no es pública: sin cuenta, su dirección responde que el producto no existe.
-- **Probada desde la Store en el PC de quien lleva el proyecto,** con Windows 11, el 2026-12-24: se instala con la firma de la Store, se abre, no hace ninguna conexión de red y, según quien lleva el proyecto, da 5 A con 230 V y 46 Ω. Desinstalada desde el menú Inicio, no quedan la app, ni su carpeta, ni su protocolo. Ningún aviso de Windows.
-- **Sin comprobar: abrirla con internet cortado.** Se intentó, pero Windows no registró ningún corte y la app seguía abierta desde antes. Hay que volver a instalarla para hacerlo.
+- **Probada desde la Store en el PC de quien lleva el proyecto,** con Windows 11, el 2026-12-24: se instala con la firma de la Store, se abre y no hace ninguna conexión de red. Desinstalada desde el menú Inicio, no quedan la app, ni su carpeta, ni su protocolo. Ningún aviso de Windows.
+- **Funciona con internet cortado:** instalada desde la Store y abierta con el Wi-Fi desconectado, da 5 A con 230 V y 46 Ω. Comprobado el corte en el registro de Windows y el resultado en la ventana.
 - **En un PC donde se ha desarrollado,** la app de la Store usa la carpeta `Calculadora eléctrica` que `npm run dev` deja en `AppData/Roaming`, y al desinstalarla esa carpeta se queda. A quien solo la instala no le pasa: lo comprueba la tarea `Paquete`.
 
 ## Cuenta de Microsoft
