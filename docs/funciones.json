@@ -123,14 +123,14 @@
     "parte": 4,
     "descripcion": "Botón \"Ver ejemplo\" en cada cálculo, explicado paso a paso y calculado por el mismo motor",
     "comoSeComprueba": "Abrir los seis ejemplos y pasar sus pruebas",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "calculadora-ejemplos-datos",
     "parte": 4,
     "descripcion": "Un ejemplo no borra sin avisar los datos ya escritos y permite recuperarlos",
     "comoSeComprueba": "Escribir datos, abrir el ejemplo y recuperarlos",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "calculadora-paquete",

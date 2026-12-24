@@ -12,7 +12,7 @@ Es la fase 3 de SeaStore. Al acabar cada parte se para hasta que esté probada y
 | — | Cuenta de Microsoft y reserva del nombre | Terminada el 2026-12-24. **La reserva caduca hacia el 2027-03-24** |
 | 2 | Motor de cálculo y los diez casos a mano | Terminada y aprobada el 2026-12-24 |
 | 3 | Pantallas: primero Ohm (3a) y después las demás (3b) | Terminada y aprobada el 2026-12-24 |
-| 4 | Ejemplos resueltos | Programada el 2026-12-24. Capturas hechas; falta la aprobación |
+| 4 | Ejemplos resueltos | Terminada y aprobada el 2026-12-24 |
 | 5 | Paquete (5a) y Microsoft Store en privado (5b) | |
 
 ## Decisiones y motivos
