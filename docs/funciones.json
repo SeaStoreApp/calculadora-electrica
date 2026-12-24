@@ -46,7 +46,7 @@
     "parte": 2,
     "descripcion": "Ley de Ohm: se elige calcular intensidad, tensión o resistencia y se escriben las otras dos",
     "comoSeComprueba": "Con 230 V, 46 Ω y 5 A, dos cualesquiera dan la tercera",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "calculadora-monofasica",
