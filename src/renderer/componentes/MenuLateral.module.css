@@ -78,10 +78,6 @@
   text-align: left;
 }
 
-.opcion:disabled {
-  color: var(--texto-suave);
-}
-
 .opcion:focus-visible {
   outline-offset: calc(var(--pixel) * -2);
 }
@@ -109,10 +105,4 @@
   width: calc(var(--pixel) * 78);
   aspect-ratio: 78 / 28;
   background: url('./imagenes/parada-luz.png') 0 0 / 100%;
-}
-
-.pendientes {
-  padding: calc(var(--pixel) * 6) 0 calc(var(--pixel) * 2) calc(var(--pixel) * 44);
-  color: var(--texto-suave);
-  font: var(--letra-dato);
 }

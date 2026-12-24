@@ -6,27 +6,8 @@ const CALCULOS = ['ohm', 'monofasica', 'trifasica', 'consumo'] as const
 
 export type Calculo = (typeof CALCULOS)[number]
 
-/** Los que ya tienen pantalla. Los demás se ven, pero no se pueden elegir. */
-const HECHOS: Calculo[] = ['ohm']
-
 /** Un corte del mar: del agua baja un cable con una parada por cálculo, y la del elegido está encendida. */
-export function MenuLateral({ activo }: { activo: Calculo }) {
-  const opcion = (calculo: Calculo) => (
-    <li key={calculo}>
-      <button
-        type="button"
-        className={estilos.opcion}
-        aria-current={calculo === activo ? 'page' : undefined}
-        disabled={!HECHOS.includes(calculo)}
-      >
-        <span className={estilos.parada}>
-          <Icono nombre={calculo} />
-        </span>
-        {textos.menu[calculo]}
-      </button>
-    </li>
-  )
-  const pendientes = CALCULOS.filter((calculo) => !HECHOS.includes(calculo))
+export function MenuLateral({ activo, alElegir }: { activo: Calculo; alElegir: (calculo: Calculo) => void }) {
   return (
     <div className={estilos.columna}>
       <header className={estilos.marca}>
@@ -35,9 +16,23 @@ export function MenuLateral({ activo }: { activo: Calculo }) {
       </header>
       <nav className={estilos.mar} aria-label={textos.menu.nombre}>
         <div className={estilos.cable}>
-          <ul className={estilos.lista}>{HECHOS.map(opcion)}</ul>
-          <p className={estilos.pendientes}>{textos.menu.pendientes}</p>
-          <ul className={estilos.lista}>{pendientes.map(opcion)}</ul>
+          <ul className={estilos.lista}>
+            {CALCULOS.map((calculo) => (
+              <li key={calculo}>
+                <button
+                  type="button"
+                  className={estilos.opcion}
+                  aria-current={calculo === activo ? 'page' : undefined}
+                  onClick={() => alElegir(calculo)}
+                >
+                  <span className={estilos.parada}>
+                    <Icono nombre={calculo} />
+                  </span>
+                  {textos.menu[calculo]}
+                </button>
+              </li>
+            ))}
+          </ul>
         </div>
       </nav>
     </div>

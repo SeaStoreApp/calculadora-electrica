@@ -35,14 +35,33 @@
   }
 }
 
+
 .signo {
   margin-right: 0.5ch;
   color: var(--texto-suave);
 }
 
+.menosDe {
+  display: block;
+  color: var(--texto-suave);
+  font: var(--letra-boton);
+}
+
 .unidad {
   margin-left: 0.5ch;
   white-space: nowrap;
+}
+
+/* Dos resultados, uno al lado del otro, en la ventana más pequeña. Si no cabe, la unidad pasa debajo. */
+@container (width < 11rem) {
+  .cifra {
+    font: var(--letra-cifra-4);
+    white-space: normal;
+  }
+
+  .unidad {
+    display: inline-block;
+  }
 }
 
 .ohmio,

@@ -13,6 +13,13 @@
   font: var(--letra-formula);
 }
 
+.unica {
+  flex: none;
+  align-self: center;
+  padding: 0 calc(var(--pixel) * 6);
+  font: var(--letra-formula);
+}
+
 .unidad:hover {
   color: var(--texto);
 }

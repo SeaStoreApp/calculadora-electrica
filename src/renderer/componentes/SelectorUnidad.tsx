@@ -9,9 +9,10 @@ interface Props {
   alElegir: (unidad: string) => void
 }
 
-/** Todas las unidades a la vista, con la elegida marcada. Con el teclado se pasa de una a otra con las flechas. */
+/** Todas las unidades a la vista, con la elegida marcada. Con el teclado se pasa de una a otra con las flechas. Si solo hay una, no se elige. */
 export function SelectorUnidad({ etiqueta, unidades, elegida, alElegir }: Props) {
   const grupo = useId()
+  if (unidades.length < 2) return unidades.map((unidad) => <span key={unidad} className={estilos.unica}>{unidad}</span>)
   return (
     <div className={estilos.selector} role="radiogroup" aria-label={etiqueta}>
       {unidades.map((unidad) => (
