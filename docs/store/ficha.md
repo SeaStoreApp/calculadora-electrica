@@ -104,6 +104,7 @@ Lo demás de esa página (vídeos, «Super hero art», «Short title», «Voice 
 **Product declarations.** Solo se deja marcada la que permite instalarla en otras unidades (`alternate drives or removable storage`). Las demás, sin marcar:
 
 - **Copias en OneDrive** (`automatic backups to OneDrive`): viene marcada y se quita. La app no tiene datos que copiar.
+- **Grabar y difundir clips** (`record and broadcast clips`): viene marcada y se quita. Es solo para juegos.
 - **Accesibilidad** (`tested to meet accessibility guidelines`): Microsoft pide haberla probado con lector de pantalla, lupa y contraste alto. Todavía no se ha hecho.
 
 ## Cuestionario de edad (Age ratings)
@@ -116,6 +117,7 @@ Lo contesta quien lleva el proyecto. Esto es lo que hace la app, para responder 
 - No enseña la ubicación.
 - No vende nada, ni dentro ni fuera de la app.
 - No abre páginas de internet.
+- No es «principalmente informativa o educativa»: es sobre todo una herramienta para calcular.
 
 ## Opciones del envío (Submission options)
 

@@ -9,12 +9,12 @@ Es la fase 3 de SeaStore. Al acabar cada parte se para hasta que esté probada y
 | Parte | Contenido | Estado |
 |---|---|---|
 | 1 | Proyecto, protecciones y [traslado](traslado.md) | Terminada el 2026-12-24 |
-| — | Cuenta de Microsoft y reserva del nombre | Terminada el 2026-12-24. **La reserva caduca hacia el 2027-03-24** |
+| — | Cuenta de Microsoft y reserva del nombre | Terminada el 2026-12-24. El nombre ya está en uso: la app está en la Store, en privado |
 | 2 | Motor de cálculo y los diez casos a mano | Terminada y aprobada el 2026-12-24 |
 | 3 | Pantallas: primero Ohm (3a) y después las demás (3b) | Terminada y aprobada el 2026-12-24 |
 | 4 | Ejemplos resueltos | Terminada y aprobada el 2026-12-24 |
 | 5a | Paquete de Windows | Hecho, probado en el PC y en GitHub, y unido a `main` el 2026-12-24 |
-| 5b | Microsoft Store en privado | Textos, capturas, privacidad y [guía](store/guia.md) preparados y aprobados el 2026-12-24. Falta enviarla |
+| 5b | Microsoft Store en privado | Textos, capturas, privacidad y [guía](store/guia.md) preparados y aprobados el 2026-12-24. Terminada el 2026-12-24: enviada, aprobada por Microsoft y probada desde la Store, también sin internet |
 
 ## Decisiones y motivos
 
@@ -109,14 +109,21 @@ Para la parte 3:
 - **La app podía conectarse a internet, y ya no.** Si a Windows le falta el idioma, el corrector ortográfico de Electron baja de Google un diccionario. Visto abriéndola en croata y en vietnamita. Apagar el corrector no lo evita, así que se corta toda la red al arrancar. Lo comprueba `tests/e2e/red.e2e.ts`, que sin el arreglo falla. Lo aprobó quien lleva el proyecto.
 - **Página de privacidad:** vive en el repositorio, y su dirección solo funciona cuando esté en `main`. Comprobado en la carpeta de datos de la app que no queda nada de lo escrito.
 - **El paquete de la Store se queda un día en GitHub,** no 90: el repositorio es público, cualquiera con cuenta puede bajarlo y lleva el nombre de editor.
-- **Sin comprobar:** el paquete con los datos de la cuenta, porque aún no están puestos los secretos. Tampoco se ha visto por dentro la web de envío: la guía sale de la documentación de Microsoft.
+- **Paquete definitivo, creado en GitHub el 2026-12-24** desde `main` (`d3ee17a`) con los tres secretos. Allí se instaló, se abrió y se desinstaló. Defender (firmas 1.467.151.0) no encuentra nada en él ni en lo que lleva dentro. Borrado de GitHub después de descargarlo. Su huella SHA-256: `402945287df6eb4da49d834ad69443d45eac04ada5fd10d6cd595c7bbe4bfba5`.
+- **Los datos de la cuenta** tienen la forma que toca, sin espacios de más. La web de Microsoft aceptó el paquete sin error de identidad: son los de la cuenta.
+- **`npm audit`, el mismo día:** los mismos 8 avisos, solo en las herramientas de empaquetar. Ninguno en lo que lleva la app.
+- **Enviada a Microsoft el 2026-12-24**, con público privado (solo el grupo `Pruebas`), sin fecha para hacerse pública y gratis. Edad: mayores de 3 años. A «¿es principalmente informativa o educativa?» se contestó que no.
+- **Aprobada por Microsoft el mismo 2026-12-24.** Se comprobó que no es pública: sin cuenta, su dirección responde que el producto no existe.
+- **Probada desde la Store en el PC de quien lleva el proyecto,** con Windows 11, el 2026-12-24: se instala con la firma de la Store, se abre y no hace ninguna conexión de red. Desinstalada desde el menú Inicio, no quedan la app, ni su carpeta, ni su protocolo. Ningún aviso de Windows.
+- **Funciona con internet cortado:** instalada desde la Store y abierta con el Wi-Fi desconectado, da 5 A con 230 V y 46 Ω. Comprobado el corte en el registro de Windows y el resultado en la ventana.
+- **En un PC donde se ha desarrollado,** la app de la Store usa la carpeta `Calculadora eléctrica` que `npm run dev` deja en `AppData/Roaming`, y al desinstalarla esa carpeta se queda. A quien solo la instala no le pasa: lo comprueba la tarea `Paquete`.
 
 ## Cuenta de Microsoft
 
 - **Tipo:** individual, porque el proyecto es personal. No se puede pasar a cuenta de empresa: habría que abrir otra.
 - **Nombre reservado:** «Calculadora eléctrica», como app MSIX, el 2026-12-24. Microsoft [quita los nombres que no se usan en tres meses](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/reserve-your-apps-name), sin aclarar el día exacto. Si el 2027-03-10 no se ha enviado la app, hay que mirar cómo conservarlo.
 - **Nombre de editor:** el paquete de la parte 5 tiene que llevar el mismo que la cuenta, letra por letra. No se apunta aquí: se copia de la web de Microsoft.
-- **Todavía no se ha empezado ningún envío.** Va en la parte 5.
+- **Primer envío:** el 2026-12-24, en privado (parte 5b). El nombre ya está en uso.
 
 ## Para otras fases de SeaStore
 
