@@ -1,6 +1,6 @@
 # Traslado de los requisitos desde SeaStore
 
-**Estado: pendiente de aprobar.** No se quita nada de SeaStore hasta entonces. Mientras tanto, manda su especificación.
+**Aprobado el 2026-12-24.** Es un registro de lo que se movió: los requisitos válidos están en los documentos que enlaza.
 
 «Aquí» es [SPEC.md](SPEC.md) y [funciones.json](funciones.json) de este proyecto. «SeaStore» es su `docs/SPEC.md` y su `docs/funciones.json`.
 

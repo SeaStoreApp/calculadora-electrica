@@ -1,7 +1,5 @@
 # Calculadora eléctrica: especificación
 
-> **Pendiente de aprobar.** Hasta que se apruebe el [traslado](traslado.md), manda el apartado 8.1 de la especificación de SeaStore. Esta nota se quita entonces.
-
 App sencilla para Windows, gratuita y sin conexión a internet. **La prioridad es la exactitud, no la cantidad de funciones.**
 
 Cada requisito está en un solo sitio. Lo propio de la Calculadora está aquí. Lo común a todas las apps está en la [especificación de SeaStore](https://github.com/SeaStoreApp/seastore/blob/main/docs/SPEC.md) y se cumple igual, sin copiarlo:

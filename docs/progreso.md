@@ -8,7 +8,7 @@ Es la fase 3 de SeaStore. Al acabar cada parte se para hasta que esté probada y
 
 | Parte | Contenido | Estado |
 |---|---|---|
-| 1 | Proyecto y protecciones | Hecha en el PC. Faltan la aprobación del [traslado](traslado.md) y GitHub |
+| 1 | Proyecto, protecciones y [traslado](traslado.md) | Terminada el 2026-12-24, salvo probar el hook y los permisos en una sesión abierta en esta carpeta |
 | — | Cuenta de Microsoft y reserva del nombre | Al terminar la parte 1. No frena la 2 |
 | 2 | Motor de cálculo y los diez casos a mano | |
 | 3 | Pantallas: primero Ohm (3a) y después las demás (3b) | |
@@ -31,7 +31,9 @@ Es la fase 3 de SeaStore. Al acabar cada parte se para hasta que esté probada y
 - **Primer commit:** la copia exacta de SeaStore. El segundo enseña todo lo que se cambió.
 - **Fallos provocados:** un tipo mal, un límite saltado y una prueba rota. Los tres hacen que el hook termine con código 2, el que bloquea.
 - **Que no guarda nada** se comprueba cerrando y abriendo la app con la misma carpeta de datos. Haciendo que guardara a propósito, la prueba falla.
-- **Falta comprobar:** el hook y los permisos en una sesión abierta en esta carpeta, y todo lo de GitHub.
+- **GitHub:** `main` lleva la misma regla que en SeaStore. Un cambio roto a propósito salió en rojo y con el botón de unir desactivado.
+- **Sin iniciar sesión, GitHub no enseña ese bloqueo:** describe la propuesta como «unstable», no como «blocked». Hay que mirar el botón en la web.
+- **Falta comprobar:** el hook y los permisos en una sesión abierta en esta carpeta.
 - **Icono de la ventana:** es el de 64×64 ampliado o reducido por Windows. Los tamaños pequeños dibujados aparte, y la prueba de que se usan, van en la parte 5.
 
 ## Para otras fases de SeaStore

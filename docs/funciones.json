@@ -32,7 +32,7 @@
     "parte": 1,
     "descripcion": "GitHub repite las comprobaciones, y en main solo entra código en verde y fusionado a mano",
     "comoSeComprueba": "Subir un cambio roto y ver que GitHub no deja fusionarlo",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "calculadora-sin-guardar",
