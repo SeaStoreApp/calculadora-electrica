@@ -6,8 +6,14 @@
   padding-top: var(--alto-barra);
 }
 
-.titulo {
+.cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   padding: 0 var(--espacio-4);
+}
+
+.titulo {
   font: var(--letra-pagina);
 }
 
@@ -36,8 +42,20 @@
   font: var(--letra-titulo);
 }
 
+/* Va debajo de todo: si se cambia un número del ejemplo, desaparece sin que se mueva nada. */
+.nota {
+  padding-left: calc(var(--pixel) * 5);
+  border-left: calc(var(--pixel) * 2) solid var(--acento);
+  font: var(--letra-dato);
+}
+
+/* Ocupa el hueco que se guarda para los avisos, que en un ejemplo no salen, y el de una explicación más larga. */
+.panel > :has(+ .nota) {
+  --hueco: 0;
+}
+
 /* Con tres datos, lo justo para que quepan a 1280×720 sin desplazarse. */
-.panel:has(> :nth-child(4)) {
+.panel:has(> :nth-child(4):not(.nota)) {
   gap: calc(var(--pixel) * 2);
 }
 

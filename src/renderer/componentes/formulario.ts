@@ -1,4 +1,4 @@
-import { leerNumero, type Numero, type Respuesta } from '../../motor'
+import { leerNumero, type Numero, type Respuesta, type Resultado } from '../../motor'
 import { rellenar, textos } from '../textos'
 import { leerCampo, type Situacion } from './lectura'
 
@@ -7,7 +7,10 @@ export interface Escrito {
   escribiendo: boolean
 }
 
-export const sinEscribir: Escrito = { texto: '', escribiendo: false }
+/** Un número ya terminado de escribir. */
+export const escrito = (texto: string): Escrito => ({ texto, escribiendo: false })
+
+export const sinEscribir = escrito('')
 
 /** Lo que falta para tener resultado. */
 export interface Espera<D extends string> {
@@ -66,6 +69,9 @@ function relleno(): Numero {
   if (lectura.tipo !== 'numero') throw new Error('El relleno tiene que ser un número')
   return lectura.valor
 }
+
+/** «16,04 A», para ponerlo dentro de una frase. Si no es exacto, lleva delante su signo. */
+export const decirResultado = ({ mostrado: { signo, numero }, unidad }: Resultado) => `${signo === '=' ? '' : `${signo} `}${numero} ${unidad}`
 
 /** «Escribe la tensión y la resistencia y aquí verás la intensidad.» */
 export function decirEspera<D extends string>(

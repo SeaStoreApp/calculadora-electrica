@@ -24,11 +24,13 @@ interface Props {
   unidades: string[]
   unidad: string
   alElegirUnidad: (unidad: string) => void
+  /** Los números no son de quien la usa, sino del ejemplo. */
+  esEjemplo: boolean
 }
 
 /** El resultado en grande y, debajo, de dónde sale. */
 export function PantallaResultado(props: Props) {
-  const { titulo, partes, espera, etiquetaUnidad = textos.resultado.unidad, unidades, unidad, alElegirUnidad } = props
+  const { titulo, partes, espera, etiquetaUnidad = textos.resultado.unidad, unidades, unidad, alElegirUnidad, esEjemplo } = props
   const resultados = partes.flatMap(({ nombre, resultado }) => (resultado ? [{ nombre, ...resultado }] : []))
   const conversiones = resultados.flatMap((resultado) => resultado.conversiones)
   const redondeado = resultados.some(({ mostrado }) => mostrado.signo === '≈')
@@ -67,7 +69,7 @@ export function PantallaResultado(props: Props) {
         {resultados.length > 0 && (
           <>
             {conversiones.length > 0 && <Paso nombre={textos.resultado.conversiones}>{lineas(conversiones)}</Paso>}
-            <Paso nombre={textos.resultado.sustituida}>{lineas(resultados.map(({ sustituida }) => sustituida))}</Paso>
+            <Paso nombre={esEjemplo ? textos.resultado.sustituidaEjemplo : textos.resultado.sustituida}>{lineas(resultados.map(({ sustituida }) => sustituida))}</Paso>
             <Paso nombre={textos.resultado.finales}>
               {lineas(resultados.flatMap(({ finales }) => finales.map(enTexto)))}
               {redondeado && <p className={estilos.nota}>{textos.resultado.redondeado}</p>}

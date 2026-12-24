@@ -25,6 +25,7 @@
     "formula": "Fórmula",
     "conversiones": "En la misma unidad",
     "sustituida": "Con tus números",
+    "sustituidaEjemplo": "Con estos números",
     "finales": "Resultado",
     "redondeado": "≈ quiere decir que está redondeado.",
     "menosDe": "menos de"
@@ -35,6 +36,45 @@
     "termina": "Termina de escribir {datos} y aquí verás {buscada}.",
     "revisa": "Revisa {datos} para ver {buscada}.",
     "responde": "Responde a la pregunta sobre {datos} para ver {buscada}."
+  },
+  "ejemplo": {
+    "ver": "Ver ejemplo",
+    "letrero": "Ejemplo",
+    "volver": "Volver a mis datos",
+    "quitar": "Quitar ejemplo",
+    "datos": "Datos del ejemplo",
+    "aviso": {
+      "titulo": "Ya has escrito datos",
+      "texto": "El ejemplo ocupará su sitio, pero no se pierden: con «Volver a mis datos» los tendrás otra vez como estaban.",
+      "abrir": "Ver el ejemplo",
+      "cancelar": "Seguir con mis datos"
+    }
+  },
+  "ejemplos": {
+    "intensidad": {
+      "situacion": "Enchufas una tostadora a 230 V. El hilo que se pone al rojo tiene 46 Ω cuando está caliente.",
+      "explicacion": "Por la tostadora pasan {resultado}. La tensión empuja la corriente y la resistencia la frena: si el hilo tuviera el doble de resistencia, pasaría la mitad de corriente."
+    },
+    "tension": {
+      "situacion": "Un electricista mide que por una estufa eléctrica encendida pasan 5 A. Sabe que su resistencia es de 46 Ω y quiere saber qué tensión le llega.",
+      "explicacion": "A la estufa le llegan {resultado}. Es la tensión que hace falta para empujar 5 A a través de 46 Ω. Con menos tensión, pasaría menos corriente."
+    },
+    "resistencia": {
+      "situacion": "Un radiador eléctrico pequeño funciona a 230 V y, encendido, toma 5 A. ¿Qué resistencia tiene la pieza que calienta?",
+      "explicacion": "La pieza que calienta tiene {resultado} mientras funciona; en frío puede tener algo menos. En un enchufe, esta cuenta vale para aparatos que solo dan calor. Para un motor no basta."
+    },
+    "monofasica": {
+      "situacion": "Calientas agua en un hervidor de 2300 W, enchufado a 230 V. Solo da calor, así que su cos φ es 1.",
+      "explicacion": "Mientras calienta, el hervidor toma {resultado}. Otro de la mitad de potencia tomaría la mitad. El cos φ es 1 porque se aprovecha toda la corriente."
+    },
+    "trifasica": {
+      "situacion": "Un compresor de taller toma de la red 10 kW. Funciona con trifásica de 400 V entre fases y su cos φ es 0,9.",
+      "explicacion": "Por cada una de las tres fases pasan {resultado}. Con un cos φ de 0,9 no se aprovecha toda la corriente: con un 1 bastaría algo menos. Los 10 kW son lo que toma de la red, no la potencia en el eje que indica la placa del motor."
+    },
+    "consumo": {
+      "situacion": "Tienes un radiador de 2000 W encendido 3 horas, siempre a plena potencia. Supón que pagas 0,15 € por cada kWh.",
+      "explicacion": "En esas 3 horas gasta {energia}, que cuestan {coste}. Es solo el precio de la energía: la factura lleva además una parte fija e impuestos. Mira en ella tu precio."
+    }
   },
   "ohm": {
     "titulo": "Ley de Ohm",

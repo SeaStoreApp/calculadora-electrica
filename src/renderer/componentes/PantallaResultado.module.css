@@ -67,13 +67,13 @@
 .pasos {
   display: grid;
   align-content: start;
-  min-height: calc(var(--pixel) * 96);
+  min-height: var(--hueco, calc(var(--pixel) * 96));
   gap: calc(var(--pixel) * 3);
   padding-top: calc(var(--pixel) * 2);
 }
 
 .deVarios {
-  min-height: calc(var(--pixel) * 150);
+  min-height: var(--hueco, calc(var(--pixel) * 150));
 }
 
 .paso {
