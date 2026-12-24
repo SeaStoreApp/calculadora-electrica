@@ -16,6 +16,11 @@ registrarEsquema()
 // Sin esto, Windows tiñe de rojo y azul los cantos de las letras pixeladas.
 app.commandLine.appendSwitch('disable-lcd-text')
 
+// La app no usa internet, y así tampoco puede hacerlo Electron por su cuenta: si a Windows le falta el idioma,
+// baja de Google el diccionario de su corrector. Apagar el corrector no lo evita, porque la descarga empieza antes.
+app.commandLine.appendSwitch('host-resolver-rules', 'MAP * ~NOTFOUND')
+app.commandLine.appendSwitch('no-proxy-server')
+
 app.on('web-contents-created', (_evento, contenido) => {
   contenido.on('will-navigate', (evento) => {
     if (!esPaginaPropia(evento.url, paginaInicial)) evento.preventDefault()
