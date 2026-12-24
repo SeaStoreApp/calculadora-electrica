@@ -12,7 +12,7 @@ Es la fase 3 de SeaStore. Al acabar cada parte se para hasta que esté probada y
 | — | Cuenta de Microsoft y reserva del nombre | Terminada el 2026-12-24. **La reserva caduca hacia el 2027-03-24** |
 | 2 | Motor de cálculo y los diez casos a mano | Terminada y aprobada el 2026-12-24 |
 | 3 | Pantallas: primero Ohm (3a) y después las demás (3b) | Terminada y aprobada el 2026-12-24 |
-| 4 | Ejemplos resueltos | |
+| 4 | Ejemplos resueltos | Programada el 2026-12-24. Faltan las capturas y la aprobación |
 | 5 | Paquete (5a) y Microsoft Store en privado (5b) | |
 
 ## Decisiones y motivos
@@ -76,6 +76,16 @@ Para la parte 3:
 - **La φ de los rótulos es un dibujo,** como la Ω y el ≈, porque la letra pixelada no la trae.
 - **Con tres datos se aprietan un poco los huecos** para que a 1280×720 quepa todo sin desplazarse. Con números de muchísimas cifras, la explicación puede obligar a bajar.
 - **En una ventana de 960×600** el resultado se ve entero, pero hay que bajar para llegar al final del tercer dato y de la explicación.
+
+## Parte 4: ejemplos resueltos
+
+- **Los seis textos** los aprobó quien lleva el proyecto el 2026-12-24, en una tabla y antes de programarlos.
+- **Dónde está cada cosa:** los datos, en el `ejemplos.ts` de cada cálculo (en consumo, `ejemplo.ts`); lo que cuentan, en los textos. El resultado no está escrito en ninguno: la explicación deja un hueco y lo rellena el motor.
+- **Resultado esperado en las pruebas:** el de la tabla del apartado 1 de la especificación. Falta que quien lleva el proyecto confirme que esos resultados los resolvió a mano.
+- **Deja de ser un ejemplo** al cambiar un número o la unidad de un dato. Ver el resultado en otra unidad no cambia los datos, así que sigue siéndolo.
+- **En Ohm, elegir otra forma con un ejemplo abierto** abre el de esa forma. Si no, los números del ejemplo quedarían como si fueran propios.
+- **«Volver a mis datos» recupera la pantalla entera,** también las unidades, un aviso o una pregunta a medias. Si no había nada escrito, el botón se llama «Quitar ejemplo».
+- **La situación y la explicación van debajo de los datos y de los pasos.** Encima, los campos se moverían al cambiar un número. Ocupan el hueco que se guarda para los avisos, y así caben a 1280×720. En Ohm, viendo el resultado en mA, hay que bajar un poco.
 
 ## Cuenta de Microsoft
 
