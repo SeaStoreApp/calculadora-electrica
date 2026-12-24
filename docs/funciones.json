@@ -18,14 +18,14 @@
     "parte": 1,
     "descripcion": "Claude no puede dar un turno por terminado si falla npm run comprobar",
     "comoSeComprueba": "Intentar terminar un turno con un fallo provocado, en una sesión abierta en esta carpeta",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "base-permisos",
     "parte": 1,
     "descripcion": "Se pide confirmación para git push y para editar tests/contrastados/, y no se pueden leer .env ni las claves",
     "comoSeComprueba": "Pedir cada cosa en una sesión abierta en esta carpeta",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "base-github",
@@ -74,14 +74,14 @@
     "parte": 2,
     "descripcion": "La Calculadora acierta otros casos resueltos a mano",
     "comoSeComprueba": "10 casos de quien lleva el proyecto en tests/contrastados/",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "calculadora-motor",
     "parte": 2,
     "descripcion": "El motor de cálculo está separado de la interfaz, con funciones puras y pruebas propias",
     "comoSeComprueba": "Pasar las pruebas del motor sin abrir ninguna pantalla",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "calculadora-unidades",
@@ -144,7 +144,7 @@
     "parte": 2,
     "descripcion": "La skill /comprobar-calculo contrasta un cálculo por un segundo método sin modificar nada",
     "comoSeComprueba": "Usarla con un caso real",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "calculadora-redondeo",
