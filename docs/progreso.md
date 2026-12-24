@@ -13,8 +13,8 @@ Es la fase 3 de SeaStore. Al acabar cada parte se para hasta que esté probada y
 | 2 | Motor de cálculo y los diez casos a mano | Terminada y aprobada el 2026-12-24 |
 | 3 | Pantallas: primero Ohm (3a) y después las demás (3b) | Terminada y aprobada el 2026-12-24 |
 | 4 | Ejemplos resueltos | Terminada y aprobada el 2026-12-24 |
-| 5a | Paquete de Windows | Hecho y probado en el PC y en GitHub el 2026-12-24. Falta aprobarla y unirla |
-| 5b | Microsoft Store en privado | |
+| 5a | Paquete de Windows | Hecho, probado en el PC y en GitHub, y unido a `main` el 2026-12-24 |
+| 5b | Microsoft Store en privado | Textos, capturas, privacidad y [guía](store/guia.md) preparados el 2026-12-24, pendientes de aprobar. Falta enviarla |
 
 ## Decisiones y motivos
 
@@ -103,6 +103,14 @@ Para la parte 3:
 - **Sin comprobar:** si Windows 10 con la pantalla ampliada usa las imágenes grandes del menú Inicio o amplía la pequeña.
 - **Avisos de `npm audit`:** 8, uno alto. Están todos en electron-builder y lo que usa para empaquetar; en lo que lleva la app, ninguno. El arreglo pide una versión anterior o la 27, en pruebas. Hay que volver a mirarlo antes de publicar.
 
+## Parte 5b: Microsoft Store en privado
+
+- **Qué hay preparado:** la [guía](store/guia.md) paso a paso, los [textos de la ficha](store/ficha.md), cinco capturas y la [página de privacidad](privacidad.md). Las capturas se repiten con `node herramientas/capturas-store.mjs`, con la app compilada.
+- **La app podía conectarse a internet, y ya no.** Si a Windows le falta el idioma, el corrector ortográfico de Electron baja de Google un diccionario. Visto abriéndola en croata y en vietnamita. Apagar el corrector no lo evita, así que se corta toda la red al arrancar. Lo comprueba `tests/e2e/red.e2e.ts`, que sin el arreglo falla. Lo aprobó quien lleva el proyecto.
+- **Página de privacidad:** vive en el repositorio, y su dirección solo funciona cuando esté en `main`. Comprobado en la carpeta de datos de la app que no queda nada de lo escrito.
+- **El paquete de la Store se queda un día en GitHub,** no 90: el repositorio es público, cualquiera con cuenta puede bajarlo y lleva el nombre de editor.
+- **Sin comprobar:** el paquete con los datos de la cuenta, porque aún no están puestos los secretos. Tampoco se ha visto por dentro la web de envío: la guía sale de la documentación de Microsoft.
+
 ## Cuenta de Microsoft
 
 - **Tipo:** individual, porque el proyecto es personal. No se puede pasar a cuenta de empresa: habría que abrir otra.
@@ -112,5 +120,6 @@ Para la parte 3:
 
 ## Para otras fases de SeaStore
 
+- **SeaStore también baja de Google el diccionario** del corrector si a Windows le falta el idioma (parte 5b). Comprobado abriéndola en croata el 2026-12-24, sin tocarla. Hay que arreglarlo allí de otra forma: cortar toda la red dejaría a la Tienda sin conexión.
 - **Fase 4:** el protocolo de la Calculadora es `seastore-calculadora`.
 - **Fase 4:** la ficha de la Calculadora dice que Ohm calcula solo la intensidad. Es un borrador que sustituirá el catálogo.

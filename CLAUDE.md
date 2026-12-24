@@ -37,6 +37,7 @@ Lee `docs/progreso.md`, `docs/funciones.json` y los últimos commits, y pasa `np
 - En la lista de módulos de `eslint.config.js`, las carpetas concretas van antes que las que las contienen. Al revés, los límites dejan de saltar sin avisar.
 - Dentro de la app de Claude, `npm run paquete` falla con `spawn UNKNOWN`: su carpeta `AppData` es privada. Se arregla con `ELECTRON_BUILDER_CACHE` apuntando a `node_modules/.cache/electron-builder`.
 - electron-builder no encuentra solo `electron-builder.config.mjs`. Sin `--config` usa sus valores por defecto y no avisa.
+- Electron baja de Google el diccionario de su corrector si a Windows le falta el idioma, y `spellcheck: false` no lo evita. Por eso `src/main/index.ts` corta toda la red. No lo quites.
 - `net.fetch` usa la sesión general de Electron, que no conoce el protocolo `calculadora://`. En las pruebas, usa la de la ventana.
 
 ## Reglas de trabajo

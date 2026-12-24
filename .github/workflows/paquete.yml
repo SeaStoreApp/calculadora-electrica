@@ -44,3 +44,6 @@ jobs:
             dist/*.msix
             dist/instalada.png
           if-no-files-found: error
+          # El repositorio es público y cualquiera con cuenta de GitHub puede bajarlo. El de la Store lleva el nombre
+          # de editor de la cuenta, así que solo se queda un día.
+          retention-days: ${{ github.event_name == 'workflow_dispatch' && 1 || 90 }}
