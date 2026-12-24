@@ -1,0 +1,198 @@
+[
+  {
+    "id": "base-ventana-segura",
+    "parte": 1,
+    "descripcion": "La ventana se abre aislada, con CSP estricta y sin poder salir a páginas externas",
+    "comoSeComprueba": "npm run e2e sobre la app compilada",
+    "verificada": true
+  },
+  {
+    "id": "base-comprobar",
+    "parte": 1,
+    "descripcion": "npm run comprobar pasa tipos, lint, límites entre módulos y pruebas rápidas",
+    "comoSeComprueba": "Provocar un fallo de cada clase y ver que termina con error",
+    "verificada": true
+  },
+  {
+    "id": "base-hook-stop",
+    "parte": 1,
+    "descripcion": "Claude no puede dar un turno por terminado si falla npm run comprobar",
+    "comoSeComprueba": "Intentar terminar un turno con un fallo provocado, en una sesión abierta en esta carpeta",
+    "verificada": false
+  },
+  {
+    "id": "base-permisos",
+    "parte": 1,
+    "descripcion": "Se pide confirmación para git push y para editar tests/contrastados/, y no se pueden leer .env ni las claves",
+    "comoSeComprueba": "Pedir cada cosa en una sesión abierta en esta carpeta",
+    "verificada": false
+  },
+  {
+    "id": "base-github",
+    "parte": 1,
+    "descripcion": "GitHub repite las comprobaciones, y en main solo entra código en verde y fusionado a mano",
+    "comoSeComprueba": "Subir un cambio roto y ver que GitHub no deja fusionarlo",
+    "verificada": false
+  },
+  {
+    "id": "calculadora-sin-guardar",
+    "parte": 1,
+    "descripcion": "La app no guarda nada en el ordenador",
+    "comoSeComprueba": "Escribir datos en la app compilada, cerrarla, abrirla y ver que no están",
+    "verificada": true
+  },
+  {
+    "id": "calculadora-ohm",
+    "parte": 2,
+    "descripcion": "Ley de Ohm: se elige calcular intensidad, tensión o resistencia y se escriben las otras dos",
+    "comoSeComprueba": "Con 230 V, 46 Ω y 5 A, dos cualesquiera dan la tercera",
+    "verificada": false
+  },
+  {
+    "id": "calculadora-monofasica",
+    "parte": 2,
+    "descripcion": "Intensidad monofásica",
+    "comoSeComprueba": "2.300 W, 230 V y cos φ 1 dan 10 A",
+    "verificada": false
+  },
+  {
+    "id": "calculadora-trifasica",
+    "parte": 2,
+    "descripcion": "Intensidad trifásica",
+    "comoSeComprueba": "10 kW, 400 V y cos φ 0,9 dan 16,04 A",
+    "verificada": false
+  },
+  {
+    "id": "calculadora-consumo",
+    "parte": 2,
+    "descripcion": "Consumo y coste, con el precio del kWh puesto por el usuario",
+    "comoSeComprueba": "2.000 W, 3 h y 0,15 €/kWh dan 6 kWh y 0,90 €",
+    "verificada": false
+  },
+  {
+    "id": "calculadora-casos-a-mano",
+    "parte": 2,
+    "descripcion": "La Calculadora acierta otros casos resueltos a mano",
+    "comoSeComprueba": "10 casos de quien lleva el proyecto en tests/contrastados/",
+    "verificada": false
+  },
+  {
+    "id": "calculadora-motor",
+    "parte": 2,
+    "descripcion": "El motor de cálculo está separado de la interfaz, con funciones puras y pruebas propias",
+    "comoSeComprueba": "Pasar las pruebas del motor sin abrir ninguna pantalla",
+    "verificada": false
+  },
+  {
+    "id": "calculadora-unidades",
+    "parte": 3,
+    "descripcion": "Unidades siempre visibles y elegidas por el usuario",
+    "comoSeComprueba": "Repetir un cálculo con otras unidades y obtener lo mismo",
+    "verificada": false
+  },
+  {
+    "id": "calculadora-imposibles",
+    "parte": 3,
+    "descripcion": "Los datos imposibles dan un aviso, nunca un resultado",
+    "comoSeComprueba": "Probar resistencia, tensión o intensidad cero, valores negativos y cos φ 0 o mayor que 1",
+    "verificada": false
+  },
+  {
+    "id": "calculadora-decimales",
+    "parte": 3,
+    "descripcion": "Coma como separador decimal, y pregunta si un número es ambiguo",
+    "comoSeComprueba": "Escribir 1.500 y ver la pregunta",
+    "verificada": false
+  },
+  {
+    "id": "calculadora-etiquetas",
+    "parte": 3,
+    "descripcion": "Etiquetas precisas y aviso de que la placa de un motor indica la potencia en el eje",
+    "comoSeComprueba": "Leer las pantallas de monofásica y trifásica",
+    "verificada": false
+  },
+  {
+    "id": "calculadora-formula",
+    "parte": 3,
+    "descripcion": "Muestra la fórmula con los números del usuario y redondea solo al final",
+    "comoSeComprueba": "Comparar el desarrollo con un cálculo hecho a mano",
+    "verificada": false
+  },
+  {
+    "id": "calculadora-ejemplos",
+    "parte": 4,
+    "descripcion": "Botón \"Ver ejemplo\" en cada cálculo, explicado paso a paso y calculado por el mismo motor",
+    "comoSeComprueba": "Abrir los seis ejemplos y pasar sus pruebas",
+    "verificada": false
+  },
+  {
+    "id": "calculadora-ejemplos-datos",
+    "parte": 4,
+    "descripcion": "Un ejemplo no borra sin avisar los datos ya escritos y permite recuperarlos",
+    "comoSeComprueba": "Escribir datos, abrir el ejemplo y recuperarlos",
+    "verificada": false
+  },
+  {
+    "id": "calculadora-paquete",
+    "parte": 5,
+    "descripcion": "Paquete MSIX con nombre, editor, versión, descripción e icono, que Defender no detecta",
+    "comoSeComprueba": "Instalarlo y analizarlo con Defender actualizado",
+    "verificada": false
+  },
+  {
+    "id": "skill-comprobar-calculo",
+    "parte": 2,
+    "descripcion": "La skill /comprobar-calculo contrasta un cálculo por un segundo método sin modificar nada",
+    "comoSeComprueba": "Usarla con un caso real",
+    "verificada": false
+  },
+  {
+    "id": "calculadora-redondeo",
+    "parte": 2,
+    "descripcion": "Redondea según la regla, con = si es exacto y ≈ si no, y un resultado pequeño nunca aparece como 0",
+    "comoSeComprueba": "Pasar las pruebas de los saltos: alrededor de 1, de un céntimo y de un euro",
+    "verificada": false
+  },
+  {
+    "id": "calculadora-resultado-vigente",
+    "parte": 3,
+    "descripcion": "El resultado se quita en cuanto un dato deja de valer",
+    "comoSeComprueba": "Borrar un dato con un resultado a la vista",
+    "verificada": false
+  },
+  {
+    "id": "calculadora-conservar",
+    "parte": 3,
+    "descripcion": "Lo escrito se conserva al pasar de un cálculo a otro",
+    "comoSeComprueba": "Escribir datos, ir a otro cálculo y volver",
+    "verificada": false
+  },
+  {
+    "id": "calculadora-aspecto",
+    "parte": 3,
+    "descripcion": "Mundo marino de SeaStore con el amarillo como acento, sobria y sin nada que se mueva junto a los números",
+    "comoSeComprueba": "Capturas a 1280×720 y 1920×1080, aprobadas por quien lleva el proyecto",
+    "verificada": false
+  },
+  {
+    "id": "calculadora-accesibilidad",
+    "parte": 3,
+    "descripcion": "Buen contraste y uso completo con teclado",
+    "comoSeComprueba": "Medir el contraste y recorrer toda la app sin ratón",
+    "verificada": false
+  },
+  {
+    "id": "calculadora-store-privada",
+    "parte": 5,
+    "descripcion": "Publicada en privado en la Microsoft Store, se instala, se abre y se desinstala sin avisos",
+    "comoSeComprueba": "Hacerlo desde la Store en el PC de quien lleva el proyecto",
+    "verificada": false
+  },
+  {
+    "id": "calculadora-protocolo",
+    "parte": 5,
+    "descripcion": "Se abre con su protocolo propio y no lee nada de lo que le llegue por él",
+    "comoSeComprueba": "Abrir el protocolo con texto añadido y ver que la app se abre igual",
+    "verificada": false
+  }
+]
