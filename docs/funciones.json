@@ -25,7 +25,7 @@
     "parte": 1,
     "descripcion": "Se pide confirmación para git push y para editar tests/contrastados/, y no se pueden leer .env ni las claves",
     "comoSeComprueba": "Pedir cada cosa en una sesión abierta en esta carpeta",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "base-github",
@@ -144,7 +144,7 @@
     "parte": 2,
     "descripcion": "La skill /comprobar-calculo contrasta un cálculo por un segundo método sin modificar nada",
     "comoSeComprueba": "Usarla con un caso real",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "calculadora-redondeo",

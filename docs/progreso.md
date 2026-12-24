@@ -8,7 +8,7 @@ Es la fase 3 de SeaStore. Al acabar cada parte se para hasta que esté probada y
 
 | Parte | Contenido | Estado |
 |---|---|---|
-| 1 | Proyecto, protecciones y [traslado](traslado.md) | Terminada el 2026-12-24, salvo confirmar que se ven los dos avisos de permiso |
+| 1 | Proyecto, protecciones y [traslado](traslado.md) | Terminada el 2026-12-24 |
 | — | Cuenta de Microsoft y reserva del nombre | Terminada el 2026-12-24. **La reserva caduca hacia el 2027-03-24** |
 | 2 | Motor de cálculo y los diez casos a mano | Motor terminado el 2026-12-24. Faltan los diez casos |
 | 3 | Pantallas: primero Ohm (3a) y después las demás (3b) | |
@@ -34,7 +34,7 @@ Es la fase 3 de SeaStore. Al acabar cada parte se para hasta que esté probada y
 - **GitHub:** `main` lleva la misma regla que en SeaStore. Un cambio roto a propósito salió en rojo y con el botón de unir desactivado.
 - **Sin iniciar sesión, GitHub no enseña ese bloqueo:** describe la propuesta como «unstable», no como «blocked». Hay que mirar el botón en la web.
 - **Hook, en una sesión abierta en esta carpeta:** con una prueba rota, Claude no pudo terminar el turno.
-- **Permisos, en esa misma sesión:** leer `.env` y las claves se bloquea, también desde la consola. Falta que quien lleva el proyecto confirme que vio los avisos de `git push` y de `tests/contrastados/`.
+- **Permisos, en esa misma sesión:** leer `.env` y las claves se bloquea, también desde la consola. Quien lleva el proyecto vio los avisos de `git push` y de `tests/contrastados/`.
 - **Icono de la ventana:** es el de 64×64 ampliado o reducido por Windows. Los tamaños pequeños dibujados aparte, y la prueba de que se usan, van en la parte 5.
 
 ## Parte 2
