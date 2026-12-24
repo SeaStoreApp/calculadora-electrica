@@ -14,7 +14,7 @@ Es la fase 3 de SeaStore. Al acabar cada parte se para hasta que esté probada y
 | 3 | Pantallas: primero Ohm (3a) y después las demás (3b) | Terminada y aprobada el 2026-12-24 |
 | 4 | Ejemplos resueltos | Terminada y aprobada el 2026-12-24 |
 | 5a | Paquete de Windows | Hecho, probado en el PC y en GitHub, y unido a `main` el 2026-12-24 |
-| 5b | Microsoft Store en privado | Textos, capturas, privacidad y [guía](store/guia.md) preparados y aprobados el 2026-12-24. Falta enviarla |
+| 5b | Microsoft Store en privado | Textos, capturas, privacidad y [guía](store/guia.md) preparados y aprobados el 2026-12-24. Paquete definitivo creado y analizado. Falta enviarla |
 
 ## Decisiones y motivos
 
@@ -109,7 +109,10 @@ Para la parte 3:
 - **La app podía conectarse a internet, y ya no.** Si a Windows le falta el idioma, el corrector ortográfico de Electron baja de Google un diccionario. Visto abriéndola en croata y en vietnamita. Apagar el corrector no lo evita, así que se corta toda la red al arrancar. Lo comprueba `tests/e2e/red.e2e.ts`, que sin el arreglo falla. Lo aprobó quien lleva el proyecto.
 - **Página de privacidad:** vive en el repositorio, y su dirección solo funciona cuando esté en `main`. Comprobado en la carpeta de datos de la app que no queda nada de lo escrito.
 - **El paquete de la Store se queda un día en GitHub,** no 90: el repositorio es público, cualquiera con cuenta puede bajarlo y lleva el nombre de editor.
-- **Sin comprobar:** el paquete con los datos de la cuenta, porque aún no están puestos los secretos. Tampoco se ha visto por dentro la web de envío: la guía sale de la documentación de Microsoft.
+- **Paquete definitivo, creado en GitHub el 2026-12-24** desde `main` (`d3ee17a`) con los tres secretos. Allí se instaló, se abrió y se desinstaló. Defender (firmas 1.467.151.0) no encuentra nada en él ni en lo que lleva dentro. Borrado de GitHub después de descargarlo. Su huella SHA-256: `402945287df6eb4da49d834ad69443d45eac04ada5fd10d6cd595c7bbe4bfba5`.
+- **Los datos de la cuenta** tienen la forma que toca, sin espacios de más. Que sean los de la cuenta lo dirá la web de Microsoft al subirlo.
+- **`npm audit`, el mismo día:** los mismos 8 avisos, solo en las herramientas de empaquetar. Ninguno en lo que lleva la app.
+- **Sin comprobar:** la web de envío por dentro. La guía sale de la documentación de Microsoft.
 
 ## Cuenta de Microsoft
 
