@@ -37,11 +37,7 @@ export function leerNumero(texto: string): Lectura {
   const cifras = signo ? limpio.slice(1) : limpio
   if (!/\d/.test(cifras)) return { tipo: 'invalido' }
 
-  const crear = (entera: string, decimal = '') => {
-    const valor = new Exacto(`${signo}${entera || '0'}.${decimal || '0'}`)
-    // Sin esto, «-0» se enseñaría con su signo.
-    return valor.isZero() ? new Exacto(0) : valor
-  }
+  const crear = (entera: string, decimal = '') => new Exacto(`${signo}${entera || '0'}.${decimal || '0'}`)
 
   const [entera = '', decimal, ...sobra] = cifras.split(',')
   if (decimal !== undefined) {
