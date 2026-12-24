@@ -114,7 +114,7 @@ Para la parte 3:
 - **`npm audit`, el mismo día:** los mismos 8 avisos, solo en las herramientas de empaquetar. Ninguno en lo que lleva la app.
 - **Enviada a Microsoft el 2026-12-24**, con público privado (solo el grupo `Pruebas`), sin fecha para hacerse pública y gratis. Edad: mayores de 3 años. A «¿es principalmente informativa o educativa?» se contestó que no.
 - **Aprobada por Microsoft el mismo 2026-12-24.** Se comprobó que no es pública: sin cuenta, su dirección responde que el producto no existe.
-- **Probada desde la Store en el PC de quien lleva el proyecto,** con Windows 11, el 2026-12-24: se instala con la firma de la Store, se abre sin ninguna conexión a internet y da 5 A con 230 V y 46 Ω. Desinstalada desde el menú Inicio, no quedan la app, ni su carpeta, ni su protocolo. Ningún aviso de Windows.
+- **Probada desde la Store en el PC de quien lleva el proyecto,** con Windows 11, el 2026-12-24: se instala con la firma de la Store, se abre, no hace ninguna conexión de red y, según quien lleva el proyecto, da 5 A con 230 V y 46 Ω. Desinstalada desde el menú Inicio, no quedan la app, ni su carpeta, ni su protocolo. Ningún aviso de Windows.
 - **Sin comprobar: abrirla con internet cortado.** Se intentó, pero Windows no registró ningún corte y la app seguía abierta desde antes. Hay que volver a instalarla para hacerlo.
 - **En un PC donde se ha desarrollado,** la app de la Store usa la carpeta `Calculadora eléctrica` que `npm run dev` deja en `AppData/Roaming`, y al desinstalarla esa carpeta se queda. A quien solo la instala no le pasa: lo comprueba la tarea `Paquete`.
 
