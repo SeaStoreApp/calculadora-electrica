@@ -1,0 +1,19 @@
+OHM
+1. Intensidad: 12 V, 4 Ω → 3 A
+2. Intensidad: 230 V, 1 kΩ → 230 A
+11. Tensión: 0,5 A, 220 Ω → 110 V
+12. Resistencia: 24 V, 150 mA → 160 Ω
+
+MONOFÁSICA
+3. 3,5 kW, 230 V, cos φ 1 → 15,22 A
+4. 1500 W, 230 V, cos φ 0,8 → 8,15 A
+5. 100 W, 230 V, cos φ 0,95 → 0,46 A
+
+TRIFÁSICA (tensión entre fases)
+6. 5,5 kW, 400 V, cos φ 0,85 → 9,34 A
+7. 75 kW, 400 V, cos φ 0,9 → 120,28 A
+8. 15 kW, 230 V, cos φ 0,8 → 47,07 A
+
+CONSUMO Y COSTE
+9. 60 W, 30 h, 0,18 €/kWh → 1,8 kWh y 0,324 €
+10. 1,2 kW, 0,75 h, 0,20 €/kWh → 0,9 kWh y 0,18 €
