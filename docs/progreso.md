@@ -9,7 +9,7 @@ Es la fase 3 de SeaStore. Al acabar cada parte se para hasta que esté probada y
 | Parte | Contenido | Estado |
 |---|---|---|
 | 1 | Proyecto, protecciones y [traslado](traslado.md) | Terminada el 2026-12-24, salvo probar el hook y los permisos en una sesión abierta en esta carpeta |
-| — | Cuenta de Microsoft y reserva del nombre | Al terminar la parte 1. No frena la 2 |
+| — | Cuenta de Microsoft y reserva del nombre | Terminada el 2026-12-24. **La reserva caduca hacia el 2027-03-24** |
 | 2 | Motor de cálculo y los diez casos a mano | |
 | 3 | Pantallas: primero Ohm (3a) y después las demás (3b) | |
 | 4 | Ejemplos resueltos | |
@@ -35,6 +35,13 @@ Es la fase 3 de SeaStore. Al acabar cada parte se para hasta que esté probada y
 - **Sin iniciar sesión, GitHub no enseña ese bloqueo:** describe la propuesta como «unstable», no como «blocked». Hay que mirar el botón en la web.
 - **Falta comprobar:** el hook y los permisos en una sesión abierta en esta carpeta.
 - **Icono de la ventana:** es el de 64×64 ampliado o reducido por Windows. Los tamaños pequeños dibujados aparte, y la prueba de que se usan, van en la parte 5.
+
+## Cuenta de Microsoft
+
+- **Tipo:** individual, porque el proyecto es personal. No se puede pasar a cuenta de empresa: habría que abrir otra.
+- **Nombre reservado:** «Calculadora eléctrica», como app MSIX, el 2026-12-24. Microsoft [quita los nombres que no se usan en tres meses](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/reserve-your-apps-name), sin aclarar el día exacto. Si el 2027-03-10 no se ha enviado la app, hay que mirar cómo conservarlo.
+- **Nombre de editor:** el paquete de la parte 5 tiene que llevar el mismo que la cuenta, letra por letra. No se apunta aquí: se copia de la web de Microsoft.
+- **Todavía no se ha empezado ningún envío.** Va en la parte 5.
 
 ## Para otras fases de SeaStore
 
