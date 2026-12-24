@@ -172,7 +172,7 @@
     "parte": 3,
     "descripcion": "Mundo marino de SeaStore con el amarillo como acento, sobria y sin nada que se mueva junto a los números",
     "comoSeComprueba": "Capturas a 1280×720 y 1920×1080, aprobadas por quien lleva el proyecto",
-    "verificada": false
+    "verificada": true
   },
   {
     "id": "calculadora-accesibilidad",
