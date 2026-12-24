@@ -15,9 +15,12 @@ interface Props {
   conArticulo: string
   /** Se ve mientras el campo está vacío. */
   ayuda: string
+  /** Algo que conviene tener a la vista también después de escribir. */
+  nota?: string
   texto: string
   escribiendo: boolean
   situacion: Situacion
+  /** Ninguna si el dato no lleva unidad. */
   unidades: string[]
   unidad: string
   /** Solo el primero de la pantalla. */
@@ -52,7 +55,7 @@ export function CampoNumero(props: Props) {
   return (
     <div className={`${estilos.dato} ${estilos[situacion.tipo]}`}>
       <label className={estilos.nombre} htmlFor={id}>
-        {nombre}
+        {conFi(nombre)}
       </label>
       <div className={estilos.caja}>
         <input
@@ -75,19 +78,36 @@ export function CampoNumero(props: Props) {
       </div>
       <div id={`${id}-debajo`} className={estilos.debajo} aria-live="polite">
         <Debajo {...props} responder={responder} />
+        {props.nota !== undefined && situacion.tipo !== 'pregunta' && <p className={estilos.nota}>{props.nota}</p>}
       </div>
     </div>
   )
 }
 
-function Debajo({ situacion, ayuda, texto, unidad, responder }: Props & { responder: (valor: Numero) => void }) {
+const FI = 'φ'
+
+/** La letra de los rótulos no trae la φ: se tapa con un dibujo, y el texto sigue ahí para los lectores de pantalla. */
+function conFi(nombre: string) {
+  const [antes, despues] = nombre.split(FI)
+  if (despues === undefined) return nombre
+  return (
+    <>
+      {antes}
+      <span className={estilos.fi}>{FI}</span>
+      {despues}
+    </>
+  )
+}
+
+function Debajo({ situacion, ayuda, texto, unidades, unidad, responder }: Props & { responder: (valor: Numero) => void }) {
   switch (situacion.tipo) {
     case 'vacio':
       return <p>{ayuda}</p>
     case 'numero':
-      return <p>{rellenar(textos.campo.entendido, { numero: escribirNumero(situacion.valor), unidad })}</p>
+      return <p>{rellenar(textos.campo.entendido, { numero: escribirNumero(situacion.valor), unidad }).trim()}</p>
     case 'aviso':
-      return <p className={estilos.mensaje}>{rellenar(textos.avisos[situacion.aviso], { cifras: String(CIFRAS_MAXIMAS) })}</p>
+      // Con una sola unidad, no se puede aconsejar que se elija otra.
+      return <p className={estilos.mensaje}>{rellenar(textos.avisos[situacion.aviso === 'largo' && unidades.length < 2 ? 'largoSinUnidades' : situacion.aviso], { cifras: String(CIFRAS_MAXIMAS) })}</p>
     case 'pregunta':
       return (
         <>

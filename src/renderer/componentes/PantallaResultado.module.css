@@ -36,6 +36,28 @@
     var(--fondo);
 }
 
+.varios {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: var(--espacio-1);
+  width: 100%;
+}
+
+/* El nombre arriba y la cifra en el centro de lo que quede, aunque la de al lado ocupe más líneas. */
+.uno {
+  container-type: inline-size;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  align-items: center;
+  justify-items: center;
+}
+
+.cual {
+  color: var(--texto);
+  font: var(--letra-boton);
+}
+
 .espera {
   max-width: 34ch;
   color: var(--texto);
@@ -48,6 +70,10 @@
   min-height: calc(var(--pixel) * 96);
   gap: calc(var(--pixel) * 3);
   padding-top: calc(var(--pixel) * 2);
+}
+
+.deVarios {
+  min-height: calc(var(--pixel) * 150);
 }
 
 .paso {
@@ -63,6 +89,11 @@
   font: var(--letra-dato);
 }
 
+/* Con dos fórmulas, separa la segunda de la explicación de la primera. */
+.nota + p {
+  margin-top: calc(var(--pixel) * 3);
+}
+
 .paso dd {
   font: var(--letra-formula);
   overflow-wrap: anywhere;
@@ -74,7 +105,8 @@
     height: calc(var(--pixel-escena) * 68);
   }
 
-  .pasos {
+  .pasos,
+  .deVarios {
     min-height: 0;
   }
 

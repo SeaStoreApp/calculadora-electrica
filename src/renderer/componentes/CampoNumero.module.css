@@ -10,6 +10,18 @@
   font: var(--letra-boton);
 }
 
+.fi {
+  display: inline-block;
+  width: calc(var(--pixel-letra) * 15);
+  height: calc(var(--pixel-letra) * 19);
+  margin-bottom: calc(var(--pixel-letra) * -4);
+  overflow: hidden;
+  background: currentColor;
+  image-rendering: pixelated;
+  mask: url('./imagenes/fi.png') 0 0 / 100%;
+  text-indent: 100%;
+}
+
 .caja {
   composes: borde from './Borde.module.css';
   display: flex;
@@ -59,7 +71,8 @@
   font: var(--letra-dato);
 }
 
-.mensaje {
+.mensaje,
+.nota {
   color: var(--texto);
 }
 

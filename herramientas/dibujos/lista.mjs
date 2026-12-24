@@ -18,7 +18,8 @@ const componentes = {
   'pantalla-agua': mar.pantallaAgua,
   'pantalla-reflejo': mar.pantallaReflejo,
   ohmio: signos.ohmio,
-  aproximado: signos.aproximado
+  aproximado: signos.aproximado,
+  fi: signos.fi
 }
 
 /** Cada archivo, con la función que devuelve su contenido. */

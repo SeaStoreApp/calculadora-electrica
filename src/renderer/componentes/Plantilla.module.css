@@ -36,6 +36,11 @@
   font: var(--letra-titulo);
 }
 
+/* Con tres datos, lo justo para que quepan a 1280×720 sin desplazarse. */
+.panel:has(> :nth-child(4)) {
+  gap: calc(var(--pixel) * 2);
+}
+
 /* En la ventana más pequeña se aprieta todo un poco para que los dos datos y el resultado se vean a la vez. */
 @container (width < 46rem) {
   .titulo {

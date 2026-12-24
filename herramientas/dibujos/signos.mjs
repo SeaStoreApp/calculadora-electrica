@@ -1,4 +1,4 @@
-// La Ω y el ≈ que no trae la letra Jersey 15, dibujados en su misma rejilla: 27 píxeles por cuerpo de letra, 15 de
+// La Ω, el ≈ y la φ que no trae la letra Jersey 15, dibujados en su misma rejilla: 27 píxeles por cuerpo de letra, 15 de
 // alto las mayúsculas y trazos de 4×3. En pantalla toman el color y el tamaño del texto.
 import { Lienzo } from './lienzo.mjs'
 import { C } from './paleta.mjs'
@@ -38,4 +38,28 @@ export const aproximado = () =>
     '.####....##',
     '###########',
     '##....####.'
+  ])
+
+/** Minúscula: el cuerpo mide lo que una «o», y el palo sobresale cuatro píxeles por arriba y por abajo. */
+export const fi = () =>
+  signo([
+    '......###......',
+    '......###......',
+    '......###......',
+    '......###......',
+    '..###########..',
+    '.#############.',
+    '.#############.',
+    '####..###..####',
+    '####..###..####',
+    '####..###..####',
+    '####..###..####',
+    '####..###..####',
+    '.#############.',
+    '.#############.',
+    '..###########..',
+    '......###......',
+    '......###......',
+    '......###......',
+    '......###......'
   ])

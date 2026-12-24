@@ -5,8 +5,7 @@
     "ohm": "Ley de Ohm",
     "monofasica": "Monofásica",
     "trifasica": "Trifásica",
-    "consumo": "Consumo y coste",
-    "pendientes": "Próximamente"
+    "consumo": "Consumo y coste"
   },
   "campo": {
     "unidad": "Unidad de {dato}",
@@ -16,6 +15,7 @@
   "avisos": {
     "invalido": "Esto no se entiende como número. Escribe solo cifras, con coma para los decimales: 2,5",
     "largo": "Es demasiado largo: caben {cifras} cifras. Quita alguna o elige otra unidad.",
+    "largoSinUnidades": "Es demasiado largo: caben {cifras} cifras. Quita alguna.",
     "negativo": "No puede ser un número negativo. Quita el signo menos.",
     "cero": "Con un 0 no se puede calcular. Escribe un número mayor que 0.",
     "mayorQueUno": "No puede pasar de 1. Escribe un número mayor que 0 y hasta 1."
@@ -26,19 +26,20 @@
     "conversiones": "En la misma unidad",
     "sustituida": "Con tus números",
     "finales": "Resultado",
-    "redondeado": "≈ quiere decir que está redondeado."
+    "redondeado": "≈ quiere decir que está redondeado.",
+    "menosDe": "menos de"
+  },
+  "espera": {
+    "y": "{uno} y {otro}",
+    "escribe": "Escribe {datos} y aquí verás {buscada}.",
+    "termina": "Termina de escribir {datos} y aquí verás {buscada}.",
+    "revisa": "Revisa {datos} para ver {buscada}.",
+    "responde": "Responde a la pregunta sobre {datos} para ver {buscada}."
   },
   "ohm": {
     "titulo": "Ley de Ohm",
     "queCalcular": "¿Qué quieres calcular?",
     "datos": "Escribe estos dos datos",
-    "y": "{uno} y {otro}",
-    "espera": {
-      "escribe": "Escribe {datos} y aquí verás {buscada}.",
-      "termina": "Termina de escribir {datos} y aquí verás {buscada}.",
-      "revisa": "Revisa {datos} para ver {buscada}.",
-      "responde": "Responde a la pregunta sobre {datos} para ver {buscada}."
-    },
     "intensidad": {
       "nombre": "Intensidad",
       "conArticulo": "la intensidad",
@@ -59,6 +60,78 @@
       "que": "Cuánto se frena la corriente",
       "ayuda": "En ohmios (Ω). 1 kΩ son 1000 Ω.",
       "enPalabras": "resistencia = tensión ÷ intensidad"
+    }
+  },
+  "potencia": {
+    "datos": "Escribe estos tres datos",
+    "potencia": {
+      "nombre": "Potencia eléctrica absorbida",
+      "conArticulo": "la potencia",
+      "ayuda": "La que toma de la red, en W o en kW.",
+      "nota": "¿Es un motor? Su placa indica la potencia en el eje, que es menor que la absorbida."
+    },
+    "cosFi": {
+      "nombre": "cos φ",
+      "conArticulo": "el cos φ",
+      "ayuda": "Va de 0 a 1 y dice qué parte de la corriente se aprovecha. Búscalo en la placa del aparato."
+    }
+  },
+  "monofasica": {
+    "titulo": "Intensidad monofásica",
+    "tension": {
+      "nombre": "Tensión",
+      "conArticulo": "la tensión",
+      "ayuda": "En voltios (V). Un enchufe de casa da 230 V."
+    },
+    "intensidad": {
+      "nombre": "Intensidad",
+      "conArticulo": "la intensidad",
+      "enPalabras": "intensidad = potencia ÷ (tensión × cos φ)"
+    }
+  },
+  "trifasica": {
+    "titulo": "Intensidad trifásica",
+    "tension": {
+      "nombre": "Tensión entre fases",
+      "conArticulo": "la tensión entre fases",
+      "ayuda": "La que hay entre dos fases, no entre fase y neutro. Lo habitual son 400 V."
+    },
+    "intensidad": {
+      "nombre": "Intensidad",
+      "conArticulo": "la intensidad",
+      "enPalabras": "intensidad = potencia ÷ (√3 × tensión entre fases × cos φ)"
+    }
+  },
+  "consumo": {
+    "titulo": "Consumo y coste",
+    "datos": "Escribe estos tres datos",
+    "potencia": {
+      "nombre": "Potencia",
+      "conArticulo": "la potencia",
+      "ayuda": "En vatios (W). Suele venir en la etiqueta del aparato."
+    },
+    "tiempo": {
+      "nombre": "Tiempo encendido",
+      "conArticulo": "el tiempo",
+      "ayuda": "Cuánto rato funciona. 1 día son 24 h."
+    },
+    "precio": {
+      "nombre": "Precio del kWh",
+      "conArticulo": "el precio",
+      "ayuda": "Lo que pagas por cada kWh. Viene en tu factura de la luz."
+    },
+    "resultados": {
+      "nombre": "Energía y coste",
+      "conArticulo": "la energía y el coste"
+    },
+    "unidad": "Ver la energía en",
+    "energia": {
+      "nombre": "Energía",
+      "enPalabras": "energía = potencia × tiempo"
+    },
+    "coste": {
+      "nombre": "Coste",
+      "enPalabras": "coste = energía × precio"
     }
   }
 }
