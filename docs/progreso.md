@@ -14,7 +14,7 @@ Es la fase 3 de SeaStore. Al acabar cada parte se para hasta que esté probada y
 | 3 | Pantallas: primero Ohm (3a) y después las demás (3b) | Terminada y aprobada el 2026-12-24 |
 | 4 | Ejemplos resueltos | Terminada y aprobada el 2026-12-24 |
 | 5a | Paquete de Windows | Hecho, probado en el PC y en GitHub, y unido a `main` el 2026-12-24 |
-| 5b | Microsoft Store en privado | Textos, capturas, privacidad y [guía](store/guia.md) preparados el 2026-12-24, pendientes de aprobar. Falta enviarla |
+| 5b | Microsoft Store en privado | Textos, capturas, privacidad y [guía](store/guia.md) preparados y aprobados el 2026-12-24. Falta enviarla |
 
 ## Decisiones y motivos
 
