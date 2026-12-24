@@ -1,0 +1,36 @@
+# Repite en GitHub, en un Windows recién instalado, lo mismo que se comprueba en el PC.
+# `main` exige que «Comprobaciones» salga en verde: si se le cambia el nombre, hay que cambiarlo también en sus reglas.
+name: Comprobar
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  comprobar:
+    name: Comprobaciones
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      # Las acciones van fijadas a un commit: una etiqueta se puede mover a otro código sin avisar.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Instalar las dependencias
+        run: npm ci
+      # Electron ya no se descarga con `npm ci`. Sin este paso lo harían varias pruebas a la vez.
+      - name: Descargar Electron
+        run: npx install-electron
+      - name: Tipos, límites y pruebas rápidas
+        run: npm run comprobar
+      - name: Compilar
+        run: npx electron-vite build
+      - name: Probar la app real
+        run: npx playwright test
