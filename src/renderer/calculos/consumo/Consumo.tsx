@@ -1,16 +1,25 @@
 import { unidades, type Unidad } from '../../../motor'
-import { Campos, decirEspera, PantallaResultado, Plantilla, type Memoria } from '../../componentes'
-import { textos } from '../../textos'
+import { Campos, decirEspera, decirResultado, PantallaResultado, Plantilla, type Memoria } from '../../componentes'
+import { rellenar, textos } from '../../textos'
+import { ejemplo } from './ejemplo'
 import { alEmpezar, DATOS, resolver, type Estado } from './resolver'
 
 const { consumo } = textos
 
-export function Consumo({ memoria: [estado, setEstado] }: { memoria: Memoria<Estado> }) {
+export function Consumo({ memoria }: { memoria: Memoria<Estado> }) {
+  const { estado, esEjemplo, cambiarDatos, cambiarVista } = memoria
   const { situaciones, resultado, espera } = resolver(estado)
+  const { situacion, explicacion } = textos.ejemplos.consumo
 
   return (
     <Plantilla
       titulo={consumo.titulo}
+      memoria={memoria}
+      ejemplo={{
+        estado: ejemplo,
+        situacion,
+        explicacion: resultado ? rellenar(explicacion, { energia: decirResultado(resultado.energia), coste: decirResultado(resultado.coste) }) : ''
+      }}
       subtitulo={consumo.datos}
       campos={
         <Campos
@@ -20,8 +29,8 @@ export function Consumo({ memoria: [estado, setEstado] }: { memoria: Memoria<Est
           situaciones={situaciones}
           unidades={estado.unidades}
           conFoco={estado === alEmpezar}
-          alEscribir={(dato, escrito) => setEstado((antes) => ({ ...antes, escritos: { ...antes.escritos, [dato]: escrito } }))}
-          alElegirUnidad={(dato, unidad) => setEstado((antes) => ({ ...antes, unidades: { ...antes.unidades, [dato]: unidad } }))}
+          alEscribir={(dato, escrito) => cambiarDatos((antes) => ({ ...antes, escritos: { ...antes.escritos, [dato]: escrito } }))}
+          alElegirUnidad={(dato, unidad) => cambiarDatos((antes) => ({ ...antes, unidades: { ...antes.unidades, [dato]: unidad } }))}
         />
       }
       resultado={
@@ -36,7 +45,8 @@ export function Consumo({ memoria: [estado, setEstado] }: { memoria: Memoria<Est
           etiquetaUnidad={consumo.unidad}
           unidades={Object.keys(unidades.energia)}
           unidad={estado.unidadResultado}
-          alElegirUnidad={(unidad) => setEstado((antes) => ({ ...antes, unidadResultado: unidad as Unidad<'energia'> }))}
+          alElegirUnidad={(unidad) => cambiarVista((antes) => ({ ...antes, unidadResultado: unidad as Unidad<'energia'> }))}
+          esEjemplo={esEjemplo}
         />
       }
     />

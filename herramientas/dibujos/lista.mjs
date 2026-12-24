@@ -1,4 +1,5 @@
 // Todas las imágenes que dibuja `npm run dibujos` y dónde va cada una.
+import { ficha, ico, PAQUETE } from './icono.mjs'
 import * as iconos from './iconos.mjs'
 import * as mar from './mar.mjs'
 import * as signos from './signos.mjs'
@@ -23,6 +24,16 @@ const componentes = {
 }
 
 /** Cada archivo, con la función que devuelve su contenido. */
-export const ARCHIVOS = Object.fromEntries(
-  Object.entries(componentes).map(([nombre, dibujar]) => [`src/renderer/componentes/imagenes/${nombre}.png`, () => dibujar().png()])
-)
+export const ARCHIVOS = {
+  ...enCarpeta('src/renderer/componentes/imagenes', componentes),
+  // `recursos/appx` es el nombre que busca electron-builder: todo lo que hay ahí entra en el paquete.
+  ...enCarpeta('recursos/appx', PAQUETE),
+  'recursos/icono.ico': ico,
+  'recursos/ficha-store.png': () => ficha().png()
+}
+
+function enCarpeta(carpeta, dibujos) {
+  return Object.fromEntries(
+    Object.entries(dibujos).map(([nombre, dibujar]) => [`${carpeta}/${nombre}.png`, () => dibujar().png()])
+  )
+}

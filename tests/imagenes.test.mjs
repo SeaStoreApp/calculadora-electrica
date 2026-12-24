@@ -14,13 +14,18 @@ const CARPETA = 'src/renderer/componentes/imagenes'
 /** El icono aprobado viene de SeaStore: aquí no se dibuja, solo se usa. */
 const ICONO = `${CARPETA}/icono.png`
 
+/** Los del paquete de Windows. */
+const PAQUETE = 'recursos/appx'
+const PNG = Object.keys(ARCHIVOS).filter((ruta) => ruta.endsWith('.png'))
+
 const MEDIDAS = [
+  [/^ficha-store\.png$/, 300, 300],
   [/^menu-(ohm|monofasica|trifasica|consumo)\.png$/, 16, 16],
   [/^menu-fondo\.png$/, 120, 190],
   [/^parada(-encendida)?\.png$/, 24, 24]
 ]
 
-it.each(Object.keys(ARCHIVOS))('%s tiene su tamaño y es pixel art', (ruta) => {
+it.each(PNG)('%s tiene su tamaño y es pixel art', (ruta) => {
   const { ancho, alto, pixeles } = leerPng(readFileSync(ruta))
   const medida = MEDIDAS.find(([patron]) => patron.test(basename(ruta)))
   if (medida) expect([ancho, alto]).toEqual(medida.slice(1))
@@ -29,8 +34,25 @@ it.each(Object.keys(ARCHIVOS))('%s tiene su tamaño y es pixel art', (ruta) => {
 })
 
 it('no sobra ninguna imagen ni hay nombres equivocados', () => {
-  const hay = readdirSync(CARPETA).map((nombre) => `${CARPETA}/${nombre}`)
-  expect(hay.sort()).toEqual([...Object.keys(ARCHIVOS), ICONO].sort())
+  const hay = [CARPETA, PAQUETE].flatMap((carpeta) => readdirSync(carpeta).map((nombre) => `${carpeta}/${nombre}`))
+  const debe = [...PNG.filter((ruta) => !ruta.startsWith('recursos/ficha')), ICONO]
+  expect(hay.sort()).toEqual(debe.sort())
+})
+
+// Windows elige la imagen por el nombre: si el tamaño no es el que dice, la estira y sale borrosa.
+it.each(PNG.filter((ruta) => ruta.startsWith(PAQUETE)))('%s mide lo que dice su nombre', (ruta) => {
+  const [, nombre, tipo, numero] = /([^/]+)\.(targetsize|scale)-(\d+)/.exec(ruta)
+  const [ancho, alto] = { StoreLogo: [50, 50], Square44x44Logo: [44, 44], Square150x150Logo: [150, 150], Wide310x150Logo: [310, 150] }[nombre]
+  const medida = (lado) => (tipo === 'targetsize' ? Number(numero) : Math.round((lado * numero) / 100))
+  const png = leerPng(readFileSync(ruta))
+  expect([png.ancho, png.alto]).toEqual([medida(ancho), medida(alto)])
+})
+
+it('el icono de Windows lleva los tamaños dibujados y el de 256', () => {
+  const datos = readFileSync('recursos/icono.ico')
+  const lados = Array.from({ length: datos.readUInt16LE(4) }, (_, i) => datos[6 + 16 * i] || 256)
+  expect(lados).toEqual([16, 24, 32, 48, 64, 256])
+  expect(iguales(datos, ARCHIVOS['recursos/icono.ico']())).toBe(true)
 })
 
 it('el icono de la app es el aprobado', () => {

@@ -39,7 +39,7 @@ async function abrirVentana(): Promise<void> {
 
   const ventana = new BrowserWindow({
     title: 'Calculadora eléctrica',
-    icon: join(import.meta.dirname, '../../recursos/icono.png'),
+    icon: join(import.meta.dirname, '../../recursos/icono.ico'),
     width: 1280,
     height: 720,
     ...medidaMinima(screen.getPrimaryDisplay().workAreaSize),

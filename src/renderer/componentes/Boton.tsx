@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import type { ReactNode, Ref } from 'react'
 import estilos from './Boton.module.css'
 
 interface Props {
@@ -7,12 +7,13 @@ interface Props {
   alPulsar: () => void
   /** Nombre para lectores de pantalla cuando dentro solo hay un dibujo. */
   etiqueta?: string
+  ref?: Ref<HTMLButtonElement>
   children: ReactNode
 }
 
-export function Boton({ tipo = 'principal', alPulsar, etiqueta, children }: Props) {
+export function Boton({ tipo = 'principal', alPulsar, etiqueta, ref, children }: Props) {
   return (
-    <button type="button" className={`${estilos.boton} ${estilos[tipo]}`} aria-label={etiqueta} onClick={alPulsar}>
+    <button ref={ref} type="button" className={`${estilos.boton} ${estilos[tipo]}`} aria-label={etiqueta} onClick={alPulsar}>
       {children}
     </button>
   )

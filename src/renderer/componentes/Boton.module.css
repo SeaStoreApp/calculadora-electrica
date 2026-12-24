@@ -1,7 +1,8 @@
 /* Las sombras interiores son el canto de la tecla, que se hunde al pulsar. */
 .boton {
   composes: borde from './Borde.module.css';
-  padding: calc(var(--pixel) * 4) calc(var(--pixel) * 10) calc(var(--pixel) * 6);
+  --alto: var(--boton-alto, calc(var(--pixel) * 4));
+  padding: var(--alto) var(--boton-lados, calc(var(--pixel) * 10)) calc(var(--alto) + var(--dos));
   background: var(--cara);
   color: var(--letra);
   font: var(--letra-boton);
@@ -40,7 +41,7 @@
 }
 
 .boton:active {
-  padding-block: calc(var(--pixel) * 6) calc(var(--pixel) * 4);
+  padding-block: calc(var(--alto) + var(--dos)) var(--alto);
   box-shadow:
     var(--marco),
     inset 0 var(--dos) var(--sombra);

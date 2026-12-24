@@ -12,8 +12,9 @@ Es la fase 3 de SeaStore. Al acabar cada parte se para hasta que esté probada y
 | — | Cuenta de Microsoft y reserva del nombre | Terminada el 2026-12-24. **La reserva caduca hacia el 2027-03-24** |
 | 2 | Motor de cálculo y los diez casos a mano | Terminada y aprobada el 2026-12-24 |
 | 3 | Pantallas: primero Ohm (3a) y después las demás (3b) | Terminada y aprobada el 2026-12-24 |
-| 4 | Ejemplos resueltos | |
-| 5 | Paquete (5a) y Microsoft Store en privado (5b) | |
+| 4 | Ejemplos resueltos | Terminada y aprobada el 2026-12-24 |
+| 5a | Paquete de Windows | Hecho y probado en el PC y en GitHub el 2026-12-24. Falta aprobarla y unirla |
+| 5b | Microsoft Store en privado | |
 
 ## Decisiones y motivos
 
@@ -35,7 +36,7 @@ Es la fase 3 de SeaStore. Al acabar cada parte se para hasta que esté probada y
 - **Sin iniciar sesión, GitHub no enseña ese bloqueo:** describe la propuesta como «unstable», no como «blocked». Hay que mirar el botón en la web.
 - **Hook, en una sesión abierta en esta carpeta:** con una prueba rota, Claude no pudo terminar el turno.
 - **Permisos, en esa misma sesión:** leer `.env` y las claves se bloquea, también desde la consola. Quien lleva el proyecto vio los avisos de `git push` y de `tests/contrastados/`.
-- **Icono de la ventana:** es el de 64×64 ampliado o reducido por Windows. Los tamaños pequeños dibujados aparte, y la prueba de que se usan, van en la parte 5.
+- **Icono de la ventana:** es el de 64×64 ampliado o reducido por Windows. Los tamaños pequeños dibujados aparte, y la prueba de que se usan, van en la parte 5. **Hecho en la 5a.**
 
 ## Parte 2
 
@@ -77,6 +78,31 @@ Para la parte 3:
 - **Con tres datos se aprietan un poco los huecos** para que a 1280×720 quepa todo sin desplazarse. Con números de muchísimas cifras, la explicación puede obligar a bajar.
 - **En una ventana de 960×600** el resultado se ve entero, pero hay que bajar para llegar al final del tercer dato y de la explicación.
 
+## Parte 4: ejemplos resueltos
+
+- **Los seis textos** los aprobó quien lleva el proyecto el 2026-12-24, en una tabla y antes de programarlos.
+- **Dónde está cada cosa:** los datos, en el `ejemplos.ts` de cada cálculo (en consumo, `ejemplo.ts`); lo que cuentan, en los textos. El resultado no está escrito en ninguno: la explicación deja un hueco y lo rellena el motor.
+- **Resultado esperado en las pruebas:** el de la tabla del apartado 1 de la especificación. Falta que quien lleva el proyecto confirme que esos resultados los resolvió a mano.
+- **Deja de ser un ejemplo** al cambiar un número o la unidad de un dato. Ver el resultado en otra unidad no cambia los datos, así que sigue siéndolo.
+- **En Ohm, elegir otra forma con un ejemplo abierto** abre el de esa forma. Si no, los números del ejemplo quedarían como si fueran propios.
+- **«Volver a mis datos» recupera la pantalla entera,** también las unidades, un aviso o una pregunta a medias. Si no había nada escrito, el botón se llama «Quitar ejemplo».
+- **La situación y la explicación van debajo de los datos y de los pasos.** Encima, los campos se moverían al cambiar un número. Ocupan el hueco que se guarda para los avisos, y así caben a 1280×720. En una ventana de 960×600 hay que bajar para leer la explicación, y los botones son más bajos para que el resultado apenas se mueva.
+
+## Parte 5a: paquete de Windows
+
+- **`npm run paquete`** crea `dist/calculadora-electrica-<versión>.msix`, de unos 160 MB: casi todo es Electron. `npm run paquete:probar` abre la app ya empaquetada y calcula 230 V entre 46 Ω.
+- **Se usa el destino `appx` de electron-builder,** no el `msix`, que solo está en su versión 27, todavía en pruebas. Crea el mismo tipo de archivo, con las herramientas de Microsoft de 2024, y la Store admite los dos.
+- **Versión 1.0.0:** la Store no admite que la primera cifra sea un 0.
+- **Protocolo: `seastore-calculadora://`.** Es el que habrá que poner en el catálogo de SeaStore. La app no mira lo que venga detrás: probado con texto añadido. No es el `calculadora://` de sus páginas, que no sale de la ventana.
+- **Desactivado lo que solo sirve para desarrollar:** arrancar como Node, `NODE_OPTIONS` y `--inspect`. Además, solo carga su propio paquete y comprueba que nadie lo ha cambiado: en una copia con una letra cambiada, la app se cerró sola.
+- **Contenido revisado:** solo la app compilada, su icono y las licencias de las letras, React y decimal.js. Sin datos personales ni rutas del PC.
+- **Defender** (firmas 1.467.151.0, sin exclusiones nuestras): nada en el paquete ni en la app descomprimida, el 2026-12-24. Hay que repetirlo con el paquete definitivo.
+- **Iconos, aprobados por quien lleva el proyecto el 2026-12-24:** 16, 24, 32 y 48 dibujados aparte en `herramientas/dibujos/icono.mjs`; el de 64 es el aprobado. Los demás tamaños salen de ellos, ampliados por números enteros o centrados. Están en `aprobadas.json`, y `npm run dibujos` no los sobrescribe. Comprobado que Windows usa el de 16 y el de 32 en la ventana, y el de 32 en el programa.
+- **Los datos de la cuenta no están en el repositorio.** Van en tres secretos de GitHub: `TIENDA_IDENTIDAD` (Package/Identity/Name), `TIENDA_FIRMA` (Package/Identity/Publisher) y `TIENDA_EDITOR` (Package/Properties/PublisherDisplayName). Sin ellos sale un paquete de prueba, y si se pide el de la Store, para y avisa.
+- **Instalación, probada en GitHub el 2026-12-24:** la tarea `Paquete` instala una copia firmada con un certificado inventado, la abre desde `seastore-calculadora://` con texto añadido y la desinstala sin que quede su carpeta de datos. Pasó a la primera. Usa Windows Server y la identidad de prueba: falta verlo en un Windows normal, instalada desde la Store (5b). En el PC no se instala, porque habría que rebajar su seguridad.
+- **Sin comprobar:** si Windows 10 con la pantalla ampliada usa las imágenes grandes del menú Inicio o amplía la pequeña.
+- **Avisos de `npm audit`:** 8, uno alto. Están todos en electron-builder y lo que usa para empaquetar; en lo que lleva la app, ninguno. El arreglo pide una versión anterior o la 27, en pruebas. Hay que volver a mirarlo antes de publicar.
+
 ## Cuenta de Microsoft
 
 - **Tipo:** individual, porque el proyecto es personal. No se puede pasar a cuenta de empresa: habría que abrir otra.
@@ -86,4 +112,5 @@ Para la parte 3:
 
 ## Para otras fases de SeaStore
 
+- **Fase 4:** el protocolo de la Calculadora es `seastore-calculadora`.
 - **Fase 4:** la ficha de la Calculadora dice que Ohm calcula solo la intensidad. Es un borrador que sustituirá el catálogo.

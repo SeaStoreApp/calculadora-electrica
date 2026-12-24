@@ -16,6 +16,8 @@ Lee `docs/progreso.md`, `docs/funciones.json` y los últimos commits, y pasa `np
 | Compilar (comprueba antes) | `npm run build` |
 | Probar la app real | `npm run e2e` |
 | Volver a crear los dibujos | `npm run dibujos` |
+| Crear el paquete de Windows | `npm run paquete` |
+| Probar la app empaquetada | `npm run paquete:probar` |
 
 ## Decisiones que no se ven en el código
 
@@ -33,6 +35,8 @@ Lee `docs/progreso.md`, `docs/funciones.json` y los últimos commits, y pasa `np
 - `await app.whenReady()` en el nivel superior de `src/main/index.ts` deja la app bloqueada, sin ventana y sin error.
 - `npm run dev` usa una CSP más abierta que la app compilada. La estricta solo se comprueba con `npm run e2e`.
 - En la lista de módulos de `eslint.config.js`, las carpetas concretas van antes que las que las contienen. Al revés, los límites dejan de saltar sin avisar.
+- Dentro de la app de Claude, `npm run paquete` falla con `spawn UNKNOWN`: su carpeta `AppData` es privada. Se arregla con `ELECTRON_BUILDER_CACHE` apuntando a `node_modules/.cache/electron-builder`.
+- electron-builder no encuentra solo `electron-builder.config.mjs`. Sin `--config` usa sus valores por defecto y no avisa.
 - `net.fetch` usa la sesión general de Electron, que no conoce el protocolo `calculadora://`. En las pruebas, usa la de la ventana.
 
 ## Reglas de trabajo
