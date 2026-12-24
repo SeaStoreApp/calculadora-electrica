@@ -16,15 +16,6 @@ const cspDesarrollo = [
 
 export default defineConfig({
   main: {},
-  preload: {
-    build: {
-      // Con sandbox, el preload no puede cargar otros módulos ni ser un módulo ES.
-      externalizeDeps: false,
-      rolldownOptions: {
-        output: { format: 'cjs', entryFileNames: 'index.cjs' }
-      }
-    }
-  },
   renderer: {
     plugins: [react()],
     // La CSP de la app compilada no admite `data:`, así que ninguna imagen puede ir dentro del CSS.

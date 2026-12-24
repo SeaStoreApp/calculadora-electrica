@@ -1,4 +1,4 @@
-/* Único sitio con colores, letras y medidas (docs/SPEC.md, apartado 3). Lo vigila eslint.config.js. */
+/* Único sitio con colores, letras y medidas . Lo vigila eslint.config.js. */
 
 @font-face {
   font-family: 'Jersey 10';
@@ -20,10 +20,10 @@
 }
 
 :root {
-  /* Colores del apartado 7 */
+  /* Los de SeaStore, con el amarillo de la Calculadora como acento */
   --fondo: #0b1622;
   --panel: #13263a;
-  --acento: #2dd4bf;
+  --acento: #facc15;
   --aviso: #ff7a59;
   --texto: #e6f1f5;
 
@@ -33,8 +33,8 @@
   --agua-3: #1b3650;
   --agua-4: #274b69;
   --agua-5: #3d6c8c;
-  --acento-sombra: #178a80;
-  --acento-luz: #a3f7ea;
+  --acento-sombra: #b3900f;
+  --acento-luz: #fdeb9a;
 
   /* Lado de un píxel del dibujo. pixel.ts los ajusta a la escala de Windows. */
   --pixel: 2px;
@@ -59,9 +59,6 @@
   --alto-barra: 36px;
   --ancho-desplazar: calc(var(--pixel) * 6);
 
-  /* Una vuelta de la ola de carga. */
-  --duracion-carga: 1100ms;
-
   color-scheme: dark;
 
   /* Los temas de contraste de Windows borrarían los iconos y los bordes, que son dibujos. Los colores de la
@@ -73,12 +70,6 @@
 @media (min-width: 1600px) {
   :root {
     --pixel-escena: var(--pixel-grande);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  :root {
-    --duracion-carga: 0ms;
   }
 }
 

@@ -1,5 +1,3 @@
-import { execFile } from 'node:child_process'
-import { promisify } from 'node:util'
 import { expect, test, type ElectronApplication, type Page } from '@playwright/test'
 import { abrirApp } from './abrir'
 
@@ -15,34 +13,16 @@ test.afterAll(async () => {
   await app?.close()
 })
 
-test('abre una sola ventana visible con el nombre SeaStore', async () => {
-  await expect(pagina.getByRole('heading', { name: 'SeaStore' })).toBeVisible()
+test('abre una sola ventana visible con el nombre de la app', async () => {
+  await expect(pagina.getByRole('heading', { name: 'Calculadora eléctrica' })).toBeVisible()
   await expect
     .poll(() =>
       app.evaluate(({ BrowserWindow }) =>
         BrowserWindow.getAllWindows().map((v) => ({ titulo: v.getTitle(), visible: v.isVisible() }))
       )
     )
-    .toEqual([{ titulo: 'SeaStore', visible: true }])
-  expect(pagina.url()).toBe('seastore://app/')
-})
-
-test('la ventana lleva el icono de SeaStore y no el de Electron', async () => {
-  // Windows usa el de 16 en la ventana y el de 32 en la barra de tareas y en Alt+Tab.
-  const ventana = await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0]!.getNativeWindowHandle().readUInt32LE())
-  const leer = `
-    Add-Type -AssemblyName System.Drawing
-    $api = Add-Type -PassThru -Name Api -Namespace Win '[DllImport("user32.dll")] public static extern IntPtr SendMessage(IntPtr h, uint m, IntPtr w, IntPtr l);'
-    foreach ($grande in 0, 1) {
-      $icono = [Drawing.Icon]::FromHandle($api::SendMessage([IntPtr]${ventana}, 0x7F, [IntPtr]$grande, [IntPtr]::Zero)).ToBitmap()
-      $lado = $icono.Width
-      $dibujo = (New-Object Drawing.Icon((Resolve-Path 'recursos/icono.ico').Path, $lado, $lado)).ToBitmap()
-      $distintos = 0
-      foreach ($x in 0..($lado - 1)) { foreach ($y in 0..($lado - 1)) { if ($icono.GetPixel($x, $y) -ne $dibujo.GetPixel($x, $y)) { $distintos++ } } }
-      "$($dibujo.Width -eq $lado) $distintos"
-    }`
-  const { stdout } = await promisify(execFile)('powershell', ['-NoProfile', '-Command', leer])
-  expect(stdout.trim().split(/\r?\n/)).toEqual(['True 0', 'True 0'])
+    .toEqual([{ titulo: 'Calculadora eléctrica', visible: true }])
+  expect(pagina.url()).toBe('calculadora://app/')
 })
 
 test('la página está aislada y no tiene acceso a Node', async () => {
@@ -90,16 +70,17 @@ test('no se puede salir de la app ni abrir otras ventanas', async () => {
       }))
     )
   )
-  expect(ventanas).toEqual([{ url: 'seastore://app/', titular: 'SeaStore' }])
+  expect(ventanas).toEqual([{ url: 'calculadora://app/', titular: 'Calculadora eléctrica' }])
 })
 
 test('el protocolo no entrega archivos de fuera de la app', async () => {
-  const estados = await app.evaluate(async ({ net }) => {
-    const pedir = async (url: string) => (await net.fetch(url)).status
+  const estados = await app.evaluate(async ({ session }) => {
+    // La sesión de la ventana, que es la única que conoce el protocolo.
+    const pedir = async (url: string) => (await session.fromPartition('calculadora').fetch(url)).status
     return [
-      await pedir('seastore://app/'),
-      await pedir('seastore://app/..%2f..%2fpackage.json'),
-      await pedir('seastore://app/no-existe.js')
+      await pedir('calculadora://app/'),
+      await pedir('calculadora://app/..%2f..%2fpackage.json'),
+      await pedir('calculadora://app/no-existe.js')
     ]
   })
   expect(estados).toEqual([200, 400, 404])

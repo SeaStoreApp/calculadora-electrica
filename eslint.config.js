@@ -4,31 +4,20 @@ import { defineConfig } from 'eslint/config'
 import boundaries from 'eslint-plugin-boundaries'
 import tseslint from 'typescript-eslint'
 
-// Límites entre módulos (docs/SPEC.md, apartado 3). Cada carpeta de esta lista es un módulo, y un
-// archivo que no esté en ninguno da error. `partialMatch: false` cuenta la ruta desde la raíz.
-// El orden importa: gana el primero que encaja. Si `src/main` fuera antes que `src/main/*`, todos sus
-// módulos contarían como uno solo y podrían saltarse los límites sin ningún aviso.
+// Límites entre módulos. Cada carpeta de esta lista es un módulo, y un archivo que no esté en ninguno da
+// error. `partialMatch: false` cuenta la ruta desde la raíz.
+// El orden importa: gana el primero que encaja. Si `src/renderer` fuera antes que `src/renderer/tema`, todo
+// contaría como un solo módulo y podrían saltarse los límites sin ningún aviso.
 const modulos = [
-  { type: 'modulo-principal', pattern: 'src/main/*' },
   { type: 'principal', pattern: 'src/main' },
-  { type: 'preload', pattern: 'src/preload' },
-  { type: 'funcion', pattern: 'src/renderer/funciones/*' },
-  { type: 'animacion', pattern: 'src/renderer/animacion' },
-  { type: 'componentes', pattern: 'src/renderer/componentes' },
   { type: 'tema', pattern: 'src/renderer/tema' },
   { type: 'textos', pattern: 'src/renderer/textos' },
-  { type: 'interfaz', pattern: 'src/renderer' },
-  { type: 'compartido', pattern: 'src/compartido' }
+  { type: 'interfaz', pattern: 'src/renderer' }
 ].map((modulo) => ({ ...modulo, partialMatch: false }))
 
 // Qué módulos puede usar cada uno. Lo que no aparece aquí está prohibido.
 const permitido = {
-  principal: ['modulo-principal', 'compartido'],
-  'modulo-principal': ['modulo-principal', 'compartido'],
-  preload: ['compartido'],
-  interfaz: ['funcion', 'componentes', 'tema', 'textos', 'compartido'],
-  funcion: ['componentes', 'tema', 'textos', 'compartido'],
-  componentes: ['animacion', 'tema', 'textos', 'compartido']
+  interfaz: ['tema', 'textos']
 }
 
 // Al final, las propiedades de los componentes propios que se leen en pantalla.
@@ -36,8 +25,7 @@ const ATRIBUTOS_VISIBLES =
   '/^(alt|title|placeholder|label|aria-label|aria-description|aria-roledescription|aria-valuetext|titulo|texto|etiqueta|aviso)$/'
 const DENTRO = ':matches(JSXElement, JSXFragment) > JSXExpressionContainer'
 const sinTextosSueltos = [
-  // «SeaStore» es el nombre de la app y no se traduce.
-  'JSXText[value=/\\p{L}/u]:not([value=/^\\s*SeaStore\\s*$/])',
+  'JSXText[value=/\\p{L}/u]',
   `${DENTRO} > Literal[value=/\\p{L}/u]`,
   `${DENTRO} > TemplateLiteral > TemplateElement[value.raw=/\\p{L}/u]`,
   `${DENTRO} > :matches(LogicalExpression, ConditionalExpression) > Literal[value=/\\p{L}/u]`,
@@ -135,7 +123,7 @@ export default defineConfig(
           default: 'disallow',
           checkUnknownLocals: true,
           message:
-            'Límite entre módulos: este archivo no puede importar «{{ dependency.source }}». Un módulo solo se usa a través de su index.ts, y una función de la interfaz no usa otra.',
+            'Límite entre módulos: este archivo no puede importar «{{ dependency.source }}». Un módulo solo se usa a través de su index.ts.',
           policies: Object.entries(permitido).map(([desde, hacia]) => ({
             from: { element: { type: desde } },
             allow: { to: { element: { type: hacia, fileInternalPath: 'index.ts' } } }
@@ -153,7 +141,7 @@ export default defineConfig(
     files: ['src/**/*.css'],
     ignores: ['src/renderer/tema/**'],
     language: 'css/css',
-    plugins: { css, seastore: { rules: { 'solo-tema': soloTema } } },
-    rules: { 'seastore/solo-tema': 'error' }
+    plugins: { css, calculadora: { rules: { 'solo-tema': soloTema } } },
+    rules: { 'calculadora/solo-tema': 'error' }
   }
 )

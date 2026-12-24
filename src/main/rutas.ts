@@ -1,6 +1,6 @@
 import { isAbsolute, relative, resolve } from 'node:path'
 
-export const ESQUEMA = 'seastore'
+export const ESQUEMA = 'calculadora'
 export const PAGINA_INICIAL = `${ESQUEMA}://app/`
 
 /** Archivo que corresponde a una dirección de la app, o null si no es de la app o sale de `carpeta`. */

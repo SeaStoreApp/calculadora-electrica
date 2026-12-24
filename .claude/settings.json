@@ -20,7 +20,7 @@
             "command": "node",
             "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/comprobar.mjs"],
             "timeout": 180,
-            "statusMessage": "Comprobando SeaStore…"
+            "statusMessage": "Comprobando la Calculadora…"
           }
         ]
       }

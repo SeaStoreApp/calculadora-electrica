@@ -1,4 +1,4 @@
-import { net, protocol } from 'electron'
+import { net, protocol, type Session } from 'electron'
 import { pathToFileURL } from 'node:url'
 import { ESQUEMA, resolverArchivo } from './rutas'
 
@@ -20,8 +20,8 @@ export function registrarEsquema(): void {
   ])
 }
 
-export function servirPaginas(carpeta: string): void {
-  protocol.handle(ESQUEMA, async ({ url }) => {
+export function servirPaginas(sesion: Session, carpeta: string): void {
+  sesion.protocol.handle(ESQUEMA, async ({ url }) => {
     const archivo = resolverArchivo(carpeta, url)
     if (archivo === null) return new Response(null, { status: 400 })
 

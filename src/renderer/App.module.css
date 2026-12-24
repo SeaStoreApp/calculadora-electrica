@@ -1,0 +1,17 @@
+/* Sustituye a la barra de título: desde aquí se arrastra la ventana. */
+.barra {
+  height: var(--alto-barra);
+  app-region: drag;
+}
+
+.contenido {
+  display: grid;
+  gap: var(--espacio-2);
+  max-width: 60ch;
+  padding: var(--espacio-4);
+}
+
+.nombre {
+  color: var(--acento);
+  font: var(--letra-pagina);
+}

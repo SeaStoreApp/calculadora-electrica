@@ -1,8 +1,8 @@
 {
-  "name": "seastore",
-  "productName": "SeaStore",
+  "name": "calculadora-electrica",
+  "productName": "Calculadora eléctrica",
   "version": "0.1.0",
-  "description": "Tienda gratuita de apps para Windows",
+  "description": "Calculadora eléctrica con la fórmula a la vista",
   "private": true,
   "type": "module",
   "main": "./out/main/index.js",
@@ -11,14 +11,12 @@
   },
   "scripts": {
     "dev": "electron-vite dev",
-    "estado": "node herramientas/estado.mjs",
     "build": "npm run comprobar && electron-vite build",
     "comprobar": "node herramientas/comprobar.mjs",
     "tipos": "tsc --noEmit",
     "lint": "eslint . --max-warnings 0",
     "pruebas": "vitest run --allowOnly=false",
-    "e2e": "npm run build && playwright test",
-    "dibujos": "node herramientas/dibujos/generar.mjs"
+    "e2e": "npm run build && playwright test"
   },
   "dependencies": {
     "react": "19.3.1",

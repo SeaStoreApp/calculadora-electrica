@@ -1,6 +1,5 @@
 import { app, BrowserWindow, Menu, nativeTheme, screen, session } from 'electron'
 import { join } from 'node:path'
-import { registrarIpc } from './ipc'
 import { medidaMinima } from './medidas'
 import { registrarEsquema, servirPaginas } from './paginas'
 import { esPaginaPropia, PAGINA_INICIAL } from './rutas'
@@ -8,6 +7,9 @@ import { esPaginaPropia, PAGINA_INICIAL } from './rutas'
 // En desarrollo las páginas vienen del servidor de Vite; en la app compilada, de su propia carpeta.
 const servidorDesarrollo = app.isPackaged ? undefined : process.env['ELECTRON_RENDERER_URL']
 const paginaInicial = servidorDesarrollo ?? PAGINA_INICIAL
+
+// Sin `persist:` delante, lo que guarde la página vive solo en la memoria y desaparece al cerrar.
+const SESION = 'calculadora'
 
 registrarEsquema()
 
@@ -28,16 +30,16 @@ app.on('window-all-closed', () => app.quit())
 void app.whenReady().then(abrirVentana)
 
 async function abrirVentana(): Promise<void> {
-  session.defaultSession.setPermissionRequestHandler((_contenido, _permiso, responder) => responder(false))
-  session.defaultSession.setPermissionCheckHandler(() => false)
-  servirPaginas(join(import.meta.dirname, '../renderer'))
-  registrarIpc((direccion) => esPaginaPropia(direccion, paginaInicial))
+  const sesion = session.fromPartition(SESION)
+  sesion.setPermissionRequestHandler((_contenido, _permiso, responder) => responder(false))
+  sesion.setPermissionCheckHandler(() => false)
+  servirPaginas(sesion, join(import.meta.dirname, '../renderer'))
   Menu.setApplicationMenu(null)
   nativeTheme.themeSource = 'dark'
 
   const ventana = new BrowserWindow({
-    title: 'SeaStore',
-    icon: join(import.meta.dirname, '../../recursos/icono.ico'),
+    title: 'Calculadora eléctrica',
+    icon: join(import.meta.dirname, '../../recursos/icono.png'),
     width: 1280,
     height: 720,
     ...medidaMinima(screen.getPrimaryDisplay().workAreaSize),
@@ -46,7 +48,7 @@ async function abrirVentana(): Promise<void> {
     titleBarOverlay: { color: '#00000000', symbolColor: 'white', height: 36 },
     show: false,
     webPreferences: {
-      preload: join(import.meta.dirname, '../preload/index.cjs'),
+      partition: SESION,
       contextIsolation: true,
       sandbox: true,
       nodeIntegration: false
