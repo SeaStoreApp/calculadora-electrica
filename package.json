@@ -16,6 +16,7 @@
     "tipos": "tsc --noEmit",
     "lint": "eslint . --max-warnings 0",
     "pruebas": "vitest run --allowOnly=false",
+    "dibujos": "node herramientas/dibujos/generar.mjs",
     "e2e": "npm run build && playwright test"
   },
   "dependencies": {

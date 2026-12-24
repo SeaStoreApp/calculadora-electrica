@@ -1,0 +1,10 @@
+[
+  "src/renderer/componentes/imagenes/mar.png",
+  "src/renderer/componentes/imagenes/marco.png",
+  "src/renderer/componentes/imagenes/menu-consumo.png",
+  "src/renderer/componentes/imagenes/menu-fondo.png",
+  "src/renderer/componentes/imagenes/menu-monofasica.png",
+  "src/renderer/componentes/imagenes/menu-ohm.png",
+  "src/renderer/componentes/imagenes/menu-trifasica.png",
+  "src/renderer/componentes/imagenes/parada.png"
+]

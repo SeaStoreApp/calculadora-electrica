@@ -15,6 +15,7 @@ Lee `docs/progreso.md`, `docs/funciones.json` y los últimos commits, y pasa `np
 | Una sola prueba | `npx vitest run tests/rutas.test.ts -t "parte del nombre"` |
 | Compilar (comprueba antes) | `npm run build` |
 | Probar la app real | `npm run e2e` |
+| Volver a crear los dibujos | `npm run dibujos` |
 
 ## Decisiones que no se ven en el código
 
