@@ -1,6 +1,6 @@
 # Subir la Calculadora a la Microsoft Store en privado
 
-Paso a paso, para quien lleva el proyecto. Los textos se copian de [ficha.md](ficha.md). La web de Microsoft está en inglés y puede cambiar: si algo no coincide con lo que pone aquí, **para y pregunta antes de seguir**.
+Paso a paso, para quien lleva el proyecto. Los textos se copian de [ficha.md](ficha.md). La web de Microsoft sale en español o en inglés, según la cuenta, y puede cambiar: si algo no coincide con lo que pone aquí, **para y pregunta antes de seguir**.
 
 > **Lo más importante:** en «Audience» hay que elegir **Private audience**. Viene marcada «Public audience» y, si se envía así una sola vez, [ya no se puede volver a privado](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/visibility-options).
 
@@ -60,12 +60,12 @@ En «Calculadora eléctrica», pulsa **Start submission**. Puedes guardar cada p
 | Make this product public on | **Sin marcar.** La haría pública sola ese día |
 | Discoverability | Como viene |
 | Schedule | Como viene |
-| Base price | **Free** |
+| Base price | **Free**. En español: divisa «EUR - España» y precio 0 |
 | Free trial | No free trial |
 
 ### Properties
 
-Copia la tabla «Propiedades» de [ficha.md](ficha.md). Si Microsoft marca sola la pregunta de los datos personales en «Yes», no pasa nada: para eso está la página de privacidad.
+Copia la tabla «Propiedades» de [ficha.md](ficha.md). Después de subir el paquete, Microsoft marca sola la pregunta de los datos personales en «Yes», por el permiso `runFullTrust`. Vuelve entonces a esta página y pon la dirección de la página de privacidad.
 
 ### Age ratings
 
@@ -84,7 +84,8 @@ Abre **Spanish** y copia la ficha. Las capturas están en `docs/store/capturas` 
 ### Submission options
 
 - **Publishing hold options:** como viene.
-- **Notes for certification** y **Restricted capabilities:** los dos textos en inglés de [ficha.md](ficha.md).
+- **Restricted capabilities:** el texto en inglés de [ficha.md](ficha.md).
+- **Notes for certification:** el otro texto en inglés. Va en otra página: menú izquierdo, **Additional testing info**, y se guarda arriba, con **Save description**.
 
 ## 5. Enviar
 
