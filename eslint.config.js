@@ -109,7 +109,7 @@ export default defineConfig(
   },
   {
     // Playwright obliga a escribir `{}` cuando una prueba no usa sus utilidades.
-    files: ['tests/e2e/**'],
+    files: ['tests/{e2e,paquete}/**'],
     rules: { 'no-empty-pattern': 'off' }
   },
   {
