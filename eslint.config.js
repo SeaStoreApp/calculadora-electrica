@@ -10,6 +10,7 @@ import tseslint from 'typescript-eslint'
 // contaría como un solo módulo y podrían saltarse los límites sin ningún aviso.
 const modulos = [
   { type: 'principal', pattern: 'src/main' },
+  { type: 'motor', pattern: 'src/motor' },
   { type: 'tema', pattern: 'src/renderer/tema' },
   { type: 'textos', pattern: 'src/renderer/textos' },
   { type: 'interfaz', pattern: 'src/renderer' }
@@ -17,7 +18,7 @@ const modulos = [
 
 // Qué módulos puede usar cada uno. Lo que no aparece aquí está prohibido.
 const permitido = {
-  interfaz: ['tema', 'textos']
+  interfaz: ['motor', 'tema', 'textos']
 }
 
 // Al final, las propiedades de los componentes propios que se leen en pantalla.
@@ -129,6 +130,25 @@ export default defineConfig(
             allow: { to: { element: { type: hacia, fileInternalPath: 'index.ts' } } }
           }))
         }
+      ]
+    }
+  },
+  {
+    // El motor son funciones puras: con los mismos datos, siempre el mismo resultado. `no-undef` prohíbe todo
+    // lo que no sea del propio lenguaje (pantalla, internet, reloj…), y lo demás se prohíbe por su nombre.
+    files: ['src/motor/**'],
+    languageOptions: { parserOptions: { lib: ['es2024'] } },
+    rules: {
+      'no-undef': 'error',
+      'no-restricted-globals': ['error', 'Date', 'Intl', 'Math', 'globalThis'],
+      'no-restricted-imports': [
+        'error',
+        { patterns: [{ regex: '^(?!\\./|decimal\\.js$)', message: 'El motor solo usa decimal.js y sus propios archivos.' }] }
+      ],
+      'no-restricted-syntax': [
+        'error',
+        { selector: 'ImportExpression', message: 'El motor no carga nada sobre la marcha.' },
+        { selector: 'MemberExpression[property.name=/^(random|toLocale)/]', message: 'El motor no depende del azar ni del idioma.' }
       ]
     }
   },
