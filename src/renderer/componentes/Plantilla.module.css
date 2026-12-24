@@ -54,6 +54,15 @@
   --hueco: 0;
 }
 
+/* Lo justo para que el ejemplo de Ohm quepa a 1280×720 también al ver el resultado en otra unidad. */
+.contenido:has(.nota) {
+  padding-bottom: var(--espacio-1);
+}
+
+.panel:has(> .nota) {
+  padding-bottom: calc(var(--pixel) * 6);
+}
+
 /* Con tres datos, lo justo para que quepan a 1280×720 sin desplazarse. */
 .panel:has(> :nth-child(4):not(.nota)) {
   gap: calc(var(--pixel) * 2);

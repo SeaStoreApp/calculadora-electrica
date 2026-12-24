@@ -27,7 +27,7 @@ const letrero = () => pagina.locator('strong', { hasText: /^Ejemplo$/ })
 const aviso = () => pagina.getByRole('dialog', { name: 'Ya has escrito datos' })
 const buscar = (nombre: string) => pagina.getByRole('radio', { name: new RegExp(`^${nombre}`) }).check()
 
-/** Se nota que es un ejemplo, o no queda nada que lo diga. */
+/** Se nota que es un ejemplo, o no queda nada que lo diga. En `explicacion`, `\s` es el espacio que no se corta. */
 async function esEjemplo(si: boolean, explicacion: RegExp) {
   await expect(letrero()).toHaveCount(si ? 1 : 0)
   await expect(pagina.getByRole('heading', { name: 'Datos del ejemplo' })).toHaveCount(si ? 1 : 0)
@@ -37,9 +37,9 @@ async function esEjemplo(si: boolean, explicacion: RegExp) {
 }
 
 const OHM = {
-  Intensidad: [{ Tensión: '230', Resistencia: '46' }, '= 5 A', /^Enchufas una tostadora/, /^Por la tostadora pasan 5 A\./],
-  Tensión: [{ Intensidad: '5', Resistencia: '46' }, '= 230 V', /^Un electricista mide/, /^A la estufa le llegan 230 V\./],
-  Resistencia: [{ Tensión: '230', Intensidad: '5' }, '= 46 Ω', /^Un radiador eléctrico pequeño/, /^La pieza que calienta tiene 46 Ω mientras/]
+  Intensidad: [{ Tensión: '230', Resistencia: '46' }, '= 5 A', /^Enchufas una tostadora/, /^Por la tostadora pasan 5\sA\./],
+  Tensión: [{ Intensidad: '5', Resistencia: '46' }, '= 230 V', /^Un electricista mide/, /^A la estufa le llegan 230\sV\./],
+  Resistencia: [{ Tensión: '230', Intensidad: '5' }, '= 46 Ω', /^Un radiador eléctrico pequeño/, /^La pieza que calienta tiene 46\sΩ mientras/]
 } as const
 
 test('los tres ejemplos de Ohm: cada uno, el de lo que se ha elegido calcular', async () => {
@@ -59,9 +59,9 @@ test('los tres ejemplos de Ohm: cada uno, el de lo que se ha elegido calcular', 
 
 test('los ejemplos de monofásica, trifásica, y consumo y coste', async () => {
   const pantallas = {
-    Monofásica: [{ [P]: '2300', Tensión: '230', 'cos φ': '1' }, ['= 10 A'], /^Calientas agua en un hervidor/, /^Mientras calienta, el hervidor toma 10 A\./],
-    Trifásica: [{ [P]: '10', 'Tensión entre fases': '400', 'cos φ': '0,9' }, ['≈ 16,04 A'], /^Un compresor de taller/, /^Por cada una de las tres fases pasan ≈ 16,04 A\./],
-    'Consumo y coste': [{ Potencia: '2000', 'Tiempo encendido': '3', 'Precio del kWh': '0,15' }, ['= 6 kWh', '= 0,90 €'], /^Tienes un radiador/, /^En esas 3 horas gasta 6 kWh, que cuestan 0,90 €\./]
+    Monofásica: [{ [P]: '2300', Tensión: '230', 'cos φ': '1' }, ['= 10 A'], /^Calientas agua en un hervidor/, /^Mientras calienta, el hervidor toma 10\sA\./],
+    Trifásica: [{ [P]: '10', 'Tensión entre fases': '400', 'cos φ': '0,9' }, ['≈ 16,04 A'], /^Un compresor de taller/, /^Por cada una de las tres fases pasan ≈\s16,04\sA\./],
+    'Consumo y coste': [{ Potencia: '2000', 'Tiempo encendido': '3', 'Precio del kWh': '0,15' }, ['= 6 kWh', '= 0,90 €'], /^Tienes un radiador/, /^En esas 3 horas gasta 6\skWh, que cuestan 0,90\s€\./]
   } as const
   for (const [calculo, [datos, sale, situacion, explicacion]] of Object.entries(pantallas)) {
     await ir(calculo)
@@ -151,9 +151,9 @@ test('entrar en un campo sin cambiarlo, o ver el resultado en otra unidad, sigue
   await campo('Resistencia').click()
   await campo('Resistencia').press('Enter')
   await campo('Tensión').click()
-  await esEjemplo(true, /^Por la tostadora pasan 5 A\./)
+  await esEjemplo(true, /^Por la tostadora pasan 5\sA\./)
   await unidad('Ver el resultado en', 'mA')
-  await esEjemplo(true, /^Por la tostadora pasan 5000 mA\./)
+  await esEjemplo(true, /^Por la tostadora pasan 5000\smA\./)
 })
 
 test('un doble clic abre el ejemplo y no lo quita', async () => {
@@ -201,6 +201,11 @@ test('los ejemplos caben sin desplazarse, y al cambiar un número no se mueve ni
     await boton('Ver ejemplo').click()
     expect(await medidas(), cual).toEqual(vacia)
     expect(vacia.sobra, cual).toEqual([[0, 0]])
+    // Verlo en otra unidad añade una línea al desarrollo.
+    const vista = pagina.getByRole('radiogroup', { name: /^Ver / }).getByRole('radio')
+    await vista.nth(1).check()
+    expect(await medidas(), `${cual}, en otra unidad`).toEqual(vacia)
+    await vista.first().check()
     await pagina.getByRole('textbox').last().fill('0,5')
     expect(await medidas(), `${cual}, cambiado`).toEqual(vacia)
   }

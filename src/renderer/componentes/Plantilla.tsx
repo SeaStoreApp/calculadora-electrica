@@ -17,6 +17,9 @@ interface Props<Estado> {
   resultado: ReactNode
 }
 
+/** «16,04 A» y «cos φ» no se cortan al cambiar de línea. */
+const sinPartir = (texto: string) => texto.replace(/(≈|\d|cos) (?=\d|[φ€VAWΩ]|[kMm][VAWΩ])/g, '$1\u00a0')
+
 /** El molde de todos los cálculos: a la izquierda, los datos; a la derecha, el resultado. */
 export function Plantilla<Estado>({ titulo, memoria, ejemplo, eleccion, subtitulo, campos, resultado }: Props<Estado>) {
   const { esEjemplo } = memoria
@@ -31,11 +34,11 @@ export function Plantilla<Estado>({ titulo, memoria, ejemplo, eleccion, subtitul
         <section className={estilos.panel}>
           <h3 className={estilos.subtitulo}>{esEjemplo ? textos.ejemplo.datos : subtitulo}</h3>
           {campos}
-          {esEjemplo && <p className={estilos.nota}>{ejemplo.situacion}</p>}
+          {esEjemplo && <p className={estilos.nota}>{sinPartir(ejemplo.situacion)}</p>}
         </section>
         <div className={estilos.panel}>
           {resultado}
-          {esEjemplo && <p className={estilos.nota}>{ejemplo.explicacion}</p>}
+          {esEjemplo && <p className={estilos.nota}>{sinPartir(ejemplo.explicacion)}</p>}
         </div>
       </div>
     </div>

@@ -25,7 +25,21 @@
   content: '';
 }
 
+/* En la ventana más pequeña, botones más bajos: el resultado apenas baja y el título cabe en una línea. */
+@container (width < 46rem) {
+  .control > * {
+    --boton-alto: var(--pixel);
+    --boton-lados: calc(var(--pixel) * 6);
+  }
+
+  .letrero {
+    padding: calc(var(--pixel) * 2) calc(var(--pixel) * 5);
+  }
+}
+
 .aviso {
+  --boton-alto: initial;
+  --boton-lados: initial;
   max-width: 50ch;
   margin: auto;
   padding: var(--espacio-3);
