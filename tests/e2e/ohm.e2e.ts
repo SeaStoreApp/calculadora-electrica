@@ -156,12 +156,7 @@ test('se puede usar entera sin ratón', async () => {
 
 test('cabe sin desplazarse y nada cambia de sitio al salir un resultado, un aviso o la pregunta', async () => {
   for (const [ancho, alto] of [[1280, 720], [1920, 1080]] as const) {
-    await app.evaluate(({ BrowserWindow }, medida) => {
-      const [ventana] = BrowserWindow.getAllWindows()
-      ventana?.setMinimumSize(1, 1)
-      ventana?.setContentSize(...medida)
-    }, [ancho, alto] as [number, number])
-    await expect.poll(() => pagina.evaluate(() => [innerWidth, innerHeight])).toEqual([ancho, alto])
+    await pagina.setViewportSize({ width: ancho, height: alto })
     await escribir({ Tensión: '', Resistencia: '' })
     const sitios = () =>
       pagina.evaluate(() => {
